@@ -1,0 +1,35 @@
+[
+  {
+    "id": "web-siakad-lite",
+    "name": "SiakadLite — Portal Akademik Mahasiswa",
+    "description": "Dasbor web interaktif untuk memantau IPK, progres SKS, dan jadwal kuliah mingguan dengan antarmuka bersih serta responsif di perangkat mobile.",
+    "thumbnail": "images/websites/siakad-lite.svg",
+    "liveUrl": "https://github.com/denisfirmansyah",
+    "repoUrl": "https://github.com/denisfirmansyah",
+    "techStack": ["React", "TypeScript", "Tailwind CSS", "Chart UI"],
+    "year": "2025",
+    "allowIframePreview": false,
+    "achievement": "Proyek Unggulan Studi Kasus Web Kampus"
+  },
+  {
+    "id": "web-lokakarya",
+    "name": "LokaKarya — Etalase Katalog UMKM",
+    "description": "Website etalase produk kreatif mahasiswa dan UMKM lokal dengan filter kategori instan serta integrasi pemesanan langsung ke WhatsApp.",
+    "thumbnail": "images/websites/katalog-umkm.svg",
+    "liveUrl": "https://github.com/denisfirmansyah",
+    "repoUrl": "https://github.com/denisfirmansyah",
+    "techStack": ["HTML5", "Tailwind CSS", "Vite", "WhatsApp API"],
+    "year": "2025",
+    "allowIframePreview": false
+  },
+  {
+    "id": "web-docuflow",
+    "name": "DocuFlow — Alat Bantu Rekap & Template Dokumen",
+    "description": "Aplikasi web ringan untuk memvalidasi format data sebelum diekspor ke laporan Excel dan surat otomatis Word bagi panitia organisasi.",
+    "thumbnail": "images/websites/docuflow-tools.svg",
+    "liveUrl": "https://github.com/denisfirmansyah",
+    "techStack": ["TypeScript", "React", "CSV/XLSX Parser"],
+    "year": "2024",
+    "allowIframePreview": false
+  }
+]

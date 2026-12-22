@@ -1,0 +1,58 @@
+[
+  {
+    "id": "ach-gamejam-1",
+    "title": "Finalis 10 Besar Nusantara Indie Game Jam",
+    "category": "game",
+    "year": "2025",
+    "organizer": "Nusantara Indie Collective",
+    "description": "Mengembangkan prototipe arcade space dodger Aether Drift dalam 48 jam mulai dari pemrograman mekanik hingga aset visual."
+  },
+  {
+    "id": "ach-bootcamp-game",
+    "title": "Lulusan Terbaik Track Game Programming Bootcamp",
+    "category": "game",
+    "year": "2025",
+    "organizer": "Akademi Kreator Digital",
+    "description": "Menyelesaikan proyek akhir game puzzle logika Chrono Grid dengan skor evaluasi sempurna pada arsitektur kode dan level design."
+  },
+  {
+    "id": "ach-web-kampus",
+    "title": "Perancang Portal Akademik & Katalog UMKM Mahasiswa",
+    "category": "website",
+    "year": "2025",
+    "organizer": "Unit Kewirausahaan Kampus",
+    "description": "Merilis aplikasi web katalog produk dan dasbor monitoring untuk membantu 15+ pelaku usaha mahasiswa mendigitalkan produknya."
+  },
+  {
+    "id": "ach-2d-3d",
+    "title": "Karya Pilihan Pameran Ilustrasi & Aset 3D Mahasiswa",
+    "category": "2d",
+    "year": "2024",
+    "organizer": "Komunitas Seni Rupa & Multimedia",
+    "description": "Menampilkan ilustrasi lingkungan cyberpunk dan model 3D Aether Crystal Pedestal dalam ekshibisi seni digital tahunan."
+  },
+  {
+    "id": "ach-3d-showcase",
+    "title": "Kontributor Aset Hard-Surface & Environment GLTF",
+    "category": "3d",
+    "year": "2025",
+    "organizer": "Kolektif Pengembang Indie",
+    "description": "Menyusun pipeline aset 3D low-poly siap render WebGL dengan efisiensi poligon dan pencahayaan PBR."
+  },
+  {
+    "id": "ach-novel-antologi",
+    "title": "Penulis Terpilih Antologi Fiksi Spekulatif Pemuda",
+    "category": "novel",
+    "year": "2024",
+    "organizer": "Penerbit Pena Senja",
+    "description": "Naskah pembuka serial Gema di Balik Bintang terpilih dalam kurasi cerita fiksi spekulatif dengan apresiasi pada kekuatan worldbuilding."
+  },
+  {
+    "id": "ach-dokumen-sekretaris",
+    "title": "Koordinator Administrasi, Tata Naskah & Rekap Keuangan Excel",
+    "category": "dokumen",
+    "year": "2025",
+    "organizer": "Himpunan Mahasiswa & Panitia Acara",
+    "description": "Mengelola 120+ surat menyurat resmi di Microsoft Word, otomasi mail-merge sertifikat, serta pembukuan anggaran kegiatan di Microsoft Excel tanpa selisih."
+  }
+]

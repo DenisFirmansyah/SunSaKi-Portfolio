@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#18120B"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg2)"/>
+  <rect x="64" y="54" width="672" height="392" rx="16" fill="#0D1117" stroke="#334155" stroke-width="2"/>
+  <rect x="64" y="54" width="672" height="44" rx="16" fill="#161B22"/>
+  <rect x="64" y="82" width="672" height="16" fill="#161B22"/>
+  <text x="96" y="82" fill="#F59E0B" font-family="sans-serif" font-weight="700" font-size="15">LokaKarya UMKM</text>
+  <rect x="570" y="66" width="136" height="24" rx="12" fill="url(#gold)"/>
+  <text x="638" y="82" text-anchor="middle" fill="#090B10" font-family="sans-serif" font-weight="700" font-size="11">Order WhatsApp</text>
+  <!-- Hero inside page -->
+  <rect x="92" y="118" width="616" height="114" rx="12" fill="#1B2230"/>
+  <text x="118" y="156" fill="#F8FAFC" font-family="sans-serif" font-weight="700" font-size="22">Katalog Produk Lokal Terkurasi</text>
+  <text x="118" y="182" fill="#94A3B8" font-family="sans-serif" font-size="13">Kerajinan tangan, kopi nusantara, &amp; fesyen etnik</text>
+  <rect x="118" y="196" width="110" height="22" rx="6" fill="#F59E0B"/>
+  <!-- 3 product cards -->
+  <rect x="92" y="250" width="192" height="172" rx="10" fill="#141A24" stroke="#263042"/>
+  <rect x="106" y="264" width="164" height="92" rx="8" fill="#273248"/>
+  <circle cx="188" cy="310" r="28" fill="url(#gold)" opacity="0.85"/>
+  <rect x="106" y="370" width="120" height="10" rx="4" fill="#E2E8F0"/>
+  <rect x="106" y="390" width="70" height="12" rx="4" fill="#F59E0B"/>
+
+  <rect x="304" y="250" width="192" height="172" rx="10" fill="#141A24" stroke="#263042"/>
+  <rect x="318" y="264" width="164" height="92" rx="8" fill="#273248"/>
+  <rect x="372" y="282" width="56" height="56" rx="12" fill="#38BDF8" opacity="0.8"/>
+  <rect x="318" y="370" width="130" height="10" rx="4" fill="#E2E8F0"/>
+  <rect x="318" y="390" width="76" height="12" rx="4" fill="#F59E0B"/>
+
+  <rect x="516" y="250" width="192" height="172" rx="10" fill="#141A24" stroke="#263042"/>
+  <rect x="530" y="264" width="164" height="92" rx="8" fill="#273248"/>
+  <polygon points="612,276 644,336 580,336" fill="#10B981" opacity="0.8"/>
+  <rect x="530" y="370" width="110" height="10" rx="4" fill="#E2E8F0"/>
+  <rect x="530" y="390" width="68" height="12" rx="4" fill="#F59E0B"/>
+</svg>

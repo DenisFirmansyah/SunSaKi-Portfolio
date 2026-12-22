@@ -1,0 +1,42 @@
+[
+  {
+    "id": "2d-neon-alley",
+    "name": "Hujan di Lorong Neon",
+    "thumbnail": "images/2d/neon-alley.svg",
+    "fullImage": "images/2d/neon-alley.svg",
+    "createdAt": "19 Oktober 2025",
+    "creator": "Denis Firmansyah (SunSaKi)",
+    "ownership": "Hak Cipta Penuh — SunSaKi",
+    "software": ["Clip Studio Paint", "Adobe Photoshop"]
+  },
+  {
+    "id": "2d-spirit-guardian",
+    "name": "Penjaga Gerbang Astral",
+    "thumbnail": "images/2d/spirit-guardian.svg",
+    "fullImage": "images/2d/spirit-guardian.svg",
+    "createdAt": "07 Februari 2026",
+    "creator": "Denis Firmansyah (SunSaKi)",
+    "ownership": "Hak Cipta Penuh — Karya Orisinal",
+    "software": ["Krita", "Clip Studio Paint"]
+  },
+  {
+    "id": "2d-isometric-studio",
+    "name": "Sudut Kerja Malam Hari",
+    "thumbnail": "images/2d/isometric-studio.svg",
+    "fullImage": "images/2d/isometric-studio.svg",
+    "createdAt": "28 Juni 2025",
+    "creator": "Denis Firmansyah (SunSaKi)",
+    "ownership": "Hak Cipta Penuh — SunSaKi",
+    "software": ["Figma", "Adobe Illustrator"]
+  },
+  {
+    "id": "2d-celestial-emblem",
+    "name": "Emblem Bintang SunSaKi",
+    "thumbnail": "images/2d/celestial-emblem.svg",
+    "fullImage": "images/2d/celestial-emblem.svg",
+    "createdAt": "12 Desember 2024",
+    "creator": "Denis Firmansyah (SunSaKi)",
+    "ownership": "Identitas Visual Resmi — SunSaKi",
+    "software": ["Adobe Illustrator", "Inkscape"]
+  }
+]

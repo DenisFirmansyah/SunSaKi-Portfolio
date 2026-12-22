@@ -1,0 +1,35 @@
+[
+  {
+    "id": "3d-aether-pedestal",
+    "name": "Aether Crystal Pedestal",
+    "thumbnail": "images/3d/aether-pedestal.svg",
+    "modelUrl": "models/aether-pedestal.glb",
+    "createdAt": "14 November 2025",
+    "creator": "Denis Firmansyah (SunSaKi)",
+    "ownership": "Hak Cipta Penuh — SunSaKi Studio",
+    "software": ["Blender 4.2", "Three.js PBR Pipeline"],
+    "backgroundHint": "studio"
+  },
+  {
+    "id": "3d-mecha-sentinel",
+    "name": "Mecha Sentinel Unit-07",
+    "thumbnail": "images/3d/mecha-sentinel.svg",
+    "modelUrl": "models/mecha-sentinel.glb",
+    "createdAt": "03 Januari 2026",
+    "creator": "Denis Firmansyah (SunSaKi)",
+    "ownership": "Hak Cipta Penuh — Karya Pribadi",
+    "software": ["Blender 4.2", "Substance Painter"],
+    "backgroundHint": "dramatic"
+  },
+  {
+    "id": "3d-shrine-lantern",
+    "name": "Komorebi Shrine Lantern",
+    "thumbnail": "images/3d/shrine-lantern.svg",
+    "modelUrl": "models/shrine-lantern.glb",
+    "createdAt": "22 Agustus 2025",
+    "creator": "Denis Firmansyah (SunSaKi)",
+    "ownership": "Lisensi Portofolio Non-Komersial",
+    "software": ["Blender 4.1", "Krita (Texture)"],
+    "backgroundHint": "warm"
+  }
+]

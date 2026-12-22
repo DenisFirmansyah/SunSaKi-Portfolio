@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aether Drift — SunSaKi</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: #060914; color: #f8fafc;
+      font-family: system-ui, -apple-system, sans-serif;
+      user-select: none;
+    }
+    canvas { display: block; width: 100%; height: 100%; }
+    .hud {
+      position: fixed; top: 14px; left: 16px; right: 16px;
+      display: flex; justify-content: space-between; align-items: center;
+      pointer-events: none; font-size: 14px; font-weight: 700;
+    }
+    .pill {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 6px 12px; border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+    .overlay {
+      position: fixed; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: rgba(6, 9, 20, 0.82); text-align: center; padding: 24px;
+    }
+    .overlay.hidden { display: none; }
+    h1 { font-size: 32px; letter-spacing: 1px; color: #38bdf8; margin-bottom: 8px; }
+    p { color: #cbd5e1; max-width: 440px; line-height: 1.5; margin-bottom: 20px; font-size: 14px; }
+    button {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #090b10; border: none; padding: 12px 26px;
+      border-radius: 10px; font-weight: 800; font-size: 15px;
+      cursor: pointer; transition: transform 0.15s ease;
+    }
+    button:hover { transform: scale(1.04); }
+  </style>
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div class="hud">
+    <div class="pill">Skor: <span id="score">0</span> &nbsp;|&nbsp; Terbaik: <span id="best">0</span></div>
+    <div class="pill" id="lives">Nyawa: ♥♥♥</div>
+  </div>
+  <div class="overlay" id="overlay">
+    <h1 id="title">AETHER DRIFT</h1>
+    <p id="desc">Kumpulkan kristal Aether biru &amp; emas, hindari asteroid merah. Gunakan WASD / Panah atau gerakkan mouse / sentuh layar.</p>
+    <button id="startBtn">Mulai Bermain</button>
+  </div>
+  <script>
+    const canvas = document.getElementById('game');
+    const ctx = canvas.getContext('2d');
+    const scoreEl = document.getElementById('score');
+    const bestEl = document.getElementById('best');
+    const livesEl = document.getElementById('lives');
+    const overlay = document.getElementById('overlay');
+    const titleEl = document.getElementById('title');
+    const descEl = document.getElementById('desc');
+    const startBtn = document.getElementById('startBtn');
+
+    let w = 0, h = 0;
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    let bestScore = Number(localStorage.getItem('aether_drift_best') || 0);
+    bestEl.textContent = bestScore;
+
+    const keys = {};
+    let pointerActive = false;
+    let pointerTarget = { x: w * 0.2, y: h * 0.5 };
+
+    window.addEventListener('keydown', (e) => { keys[e.key.toLowerCase()] = true; pointerActive = false; });
+    window.addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
+    canvas.addEventListener('pointermove', (e) => {
+      pointerActive = true;
+      pointerTarget.x = e.clientX;
+      pointerTarget.y = e.clientY;
+    });
+
+    const stars = Array.from({ length: 65 }, () => ({
+      x: Math.random() * 1200, y: Math.random() * 700,
+      s: Math.random() * 2 + 0.6, v: Math.random() * 1.4 + 0.5
+    }));
+
+    let running = false;
+    let score = 0, lives = 3, tick = 0;
+    let ship = { x: 140, y: 240, r: 16, invul: 0 };
+    let items = [];
+    let particles = [];
+
+    function spawnItem() {
+      const isCrystal = Math.random() < 0.45;
+      const isGold = isCrystal && Math.random() < 0.25;
+      items.push({
+        x: w + 30,
+        y: 45 + Math.random() * (h - 90),
+        vx: -(3.2 + Math.min(score / 80, 4.5) + Math.random() * 1.8),
+        r: isCrystal ? 12 : 16 + Math.random() * 12,
+        type: isGold ? 'gold' : isCrystal ? 'crystal' : 'rock',
+        rot: Math.random() * Math.PI * 2,
+      });
+    }
+
+    function burst(x, y, color) {
+      for (let i = 0; i < 12; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const sp = 1.5 + Math.random() * 3.5;
+        particles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 24, color });
+      }
+    }
+
+    function updateHud() {
+      scoreEl.textContent = score;
+      bestEl.textContent = bestScore;
+      livesEl.textContent = 'Nyawa: ' + '♥'.repeat(Math.max(0, lives));
+    }
+
+    function startGame() {
+      score = 0; lives = 3; tick = 0;
+      items = []; particles = [];
+      ship = { x: Math.max(80, w * 0.16), y: h * 0.5, r: 16, invul: 0 };
+      running = true;
+      overlay.classList.add('hidden');
+      updateHud();
+    }
+
+    startBtn.addEventListener('click', startGame);
+
+    function loop() {
+      ctx.fillStyle = '#060914';
+      ctx.fillRect(0, 0, w, h);
+
+      // Stars
+      for (const st of stars) {
+        st.x -= st.v * (running ? 1.8 : 0.6);
+        if (st.x < 0) { st.x = w; st.y = Math.random() * h; }
+        ctx.fillStyle = 'rgba(226,232,240,0.65)';
+        ctx.fillRect(st.x, st.y, st.s, st.s);
+      }
+
+      if (running) {
+        tick++;
+        const speed = 5.4;
+        if (keys['w'] || keys['arrowup']) ship.y -= speed;
+        if (keys['s'] || keys['arrowdown']) ship.y += speed;
+        if (keys['a'] || keys['arrowleft']) ship.x -= speed;
+        if (keys['d'] || keys['arrowright']) ship.x += speed;
+        if (pointerActive) {
+          ship.x += (pointerTarget.x - ship.x) * 0.12;
+          ship.y += (pointerTarget.y - ship.y) * 0.12;
+        }
+        ship.x = Math.max(24, Math.min(w - 24, ship.x));
+        ship.y = Math.max(36, Math.min(h - 24, ship.y));
+        if (ship.invul > 0) ship.invul--;
+
+        if (tick % Math.max(18, 36 - Math.floor(score / 40)) === 0) spawnItem();
+
+        for (let i = items.length - 1; i >= 0; i--) {
+          const it = items[i];
+          it.x += it.vx;
+          it.rot += 0.04;
+          const dx = it.x - ship.x, dy = it.y - ship.y;
+          if (Math.hypot(dx, dy) < it.r + ship.r - 3) {
+            if (it.type === 'rock') {
+              if (ship.invul === 0) {
+                lives--;
+                ship.invul = 55;
+                burst(ship.x, ship.y, '#f43f5e');
+                updateHud();
+                if (lives <= 0) {
+                  running = false;
+                  if (score > bestScore) {
+                    bestScore = score;
+                    localStorage.setItem('aether_drift_best', String(bestScore));
+                  }
+                  updateHud();
+                  titleEl.textContent = 'MISI SELESAI';
+                  descEl.textContent = `Skor akhir kamu: ${score}. Siap melesat lagi di sabuk asteroid?`;
+                  startBtn.textContent = 'Main Lagi';
+                  overlay.classList.remove('hidden');
+                }
+              }
+            } else {
+              const pts = it.type === 'gold' ? 25 : 10;
+              score += pts;
+              if (score > bestScore) {
+                bestScore = score;
+                localStorage.setItem('aether_drift_best', String(bestScore));
+              }
+              burst(it.x, it.y, it.type === 'gold' ? '#fbbf24' : '#38bdf8');
+              updateHud();
+            }
+            items.splice(i, 1);
+            continue;
+          }
+          if (it.x < -50) { items.splice(i, 1); continue; }
+
+          ctx.save();
+          ctx.translate(it.x, it.y);
+          ctx.rotate(it.rot);
+          if (it.type === 'rock') {
+            ctx.fillStyle = '#475569';
+            ctx.strokeStyle = '#f43f5e';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(0, 0, it.r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+          } else {
+            ctx.fillStyle = it.type === 'gold' ? '#fbbf24' : '#22d3ee';
+            ctx.beginPath();
+            ctx.moveTo(0, -it.r);
+            ctx.lineTo(it.r * 0.75, 0);
+            ctx.lineTo(0, it.r);
+            ctx.lineTo(-it.r * 0.75, 0);
+            ctx.closePath();
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        // Draw ship
+        if (ship.invul % 6 < 4) {
+          ctx.save();
+          ctx.translate(ship.x, ship.y);
+          ctx.fillStyle = '#f59e0b';
+          ctx.beginPath();
+          ctx.moveTo(-18, -6); ctx.lineTo(-28 - Math.random() * 8, 0); ctx.lineTo(-18, 6);
+          ctx.fill();
+          ctx.fillStyle = '#38bdf8';
+          ctx.beginPath();
+          ctx.moveTo(22, 0); ctx.lineTo(-14, -14); ctx.lineTo(-8, 0); ctx.lineTo(-14, 14);
+          ctx.closePath(); ctx.fill();
+          ctx.fillStyle = '#e0f2fe';
+          ctx.beginPath();
+          ctx.arc(4, 0, 5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx; p.y += p.vy; p.life--;
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = Math.max(0, p.life / 24);
+        ctx.fillRect(p.x - 2, p.y - 2, 4, 4);
+        ctx.globalAlpha = 1;
+        if (p.life <= 0) particles.splice(i, 1);
+      }
+
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050816"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#g1)"/>
+  <circle cx="620" cy="140" r="180" fill="#22D3EE" opacity="0.12"/>
+  <circle cx="200" cy="380" r="150" fill="#F59E0B" opacity="0.1"/>
+  <!-- Stars -->
+  <g fill="#E2E8F0" opacity="0.7">
+    <circle cx="90" cy="80" r="2"/><circle cx="230" cy="120" r="3"/><circle cx="340" cy="60" r="2"/>
+    <circle cx="510" cy="95" r="2.5"/><circle cx="720" cy="65" r="2"/><circle cx="680" cy="390" r="3"/>
+    <circle cx="140" cy="310" r="2"/><circle cx="460" cy="410" r="2.5"/>
+  </g>
+  <!-- Spaceship -->
+  <polygon points="290,280 210,245 230,280 210,315" fill="#F59E0B"/>
+  <polygon points="410,280 250,235 280,280 250,325" fill="#38BDF8"/>
+  <polygon points="410,280 315,260 315,300" fill="#E0F2FE"/>
+  <!-- Crystals -->
+  <polygon points="560,175 595,220 560,265 525,220" fill="#22D3EE"/>
+  <polygon points="645,275 672,310 645,345 618,310" fill="#FBBF24"/>
+  <!-- Asteroid -->
+  <polygon points="475,355 520,335 555,365 535,410 480,400" fill="#475569" stroke="#64748B" stroke-width="3"/>
+  <text x="64" y="96" fill="#38BDF8" font-family="sans-serif" font-weight="800" font-size="38">AETHER DRIFT</text>
+  <text x="64" y="130" fill="#94A3B8" font-family="sans-serif" font-size="16">ARCADE SPACE DODGER • HTML5</text>
+</svg>

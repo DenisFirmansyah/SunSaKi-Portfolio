@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="emb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="#090B10"/>
+  <circle cx="600" cy="450" r="340" fill="#F59E0B" opacity="0.06"/>
+  <circle cx="600" cy="450" r="290" fill="none" stroke="url(#emb)" stroke-width="5"/>
+  <circle cx="600" cy="450" r="250" fill="none" stroke="#818CF8" stroke-width="2" stroke-dasharray="10 10"/>
+  <!-- 8-point star -->
+  <polygon points="600,130 655,395 920,450 655,505 600,770 545,505 280,450 545,395" fill="url(#emb)" opacity="0.9"/>
+  <polygon points="600,220 635,415 830,450 635,485 600,680 565,485 370,450 565,415" fill="#090B10"/>
+  <circle cx="600" cy="450" r="88" fill="none" stroke="url(#emb)" stroke-width="6"/>
+  <text x="600" y="468" text-anchor="middle" fill="#F8FAFC" font-family="serif" font-weight="700" font-size="68">SSK</text>
+</svg>

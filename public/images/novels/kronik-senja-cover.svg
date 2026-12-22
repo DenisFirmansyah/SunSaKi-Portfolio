@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600">
+  <defs>
+    <linearGradient id="nov3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2E1065"/>
+      <stop offset="55%" stop-color="#7C2D12"/>
+      <stop offset="100%" stop-color="#090B10"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#nov3)"/>
+  <rect x="18" y="18" width="364" height="564" rx="8" fill="none" stroke="#FB7185" stroke-opacity="0.45" stroke-width="2"/>
+  <circle cx="200" cy="240" r="84" fill="#F59E0B" opacity="0.85"/>
+  <polygon points="40,360 155,250 245,320 320,235 360,360" fill="#090B10" opacity="0.88"/>
+  <text x="200" y="76" text-anchor="middle" fill="#FDE68A" font-family="serif" font-size="13" letter-spacing="4">SUNSAKI</text>
+  <text x="200" y="446" text-anchor="middle" fill="#F8FAFC" font-family="serif" font-weight="700" font-size="28">KRONIK LANGIT</text>
+  <text x="200" y="484" text-anchor="middle" fill="#FDBA74" font-family="serif" font-weight="700" font-size="34">SENJA</text>
+  <text x="200" y="538" text-anchor="middle" fill="#CBD5E1" font-family="sans-serif" font-size="12">SCI-FI • EKSKLUSIF</text>
+</svg>

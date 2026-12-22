@@ -1,0 +1,17 @@
+{
+  "showcase": {
+    "website": true,
+    "3d": false,
+    "2d": true,
+    "game": true,
+    "novel": true
+  },
+  "achievements": {
+    "website": true,
+    "3d": false,
+    "2d": true,
+    "game": true,
+    "novel": true,
+    "dokumen": true
+  }
+}

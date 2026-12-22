@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600">
+  <defs>
+    <linearGradient id="nov1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090D1F"/>
+      <stop offset="60%" stop-color="#1E1B4B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#nov1)"/>
+  <rect x="18" y="18" width="364" height="564" rx="8" fill="none" stroke="#F59E0B" stroke-opacity="0.45" stroke-width="2"/>
+  <circle cx="200" cy="245" r="95" fill="#F59E0B" opacity="0.16"/>
+  <circle cx="200" cy="245" r="66" fill="none" stroke="#FDE68A" stroke-width="2"/>
+  <polygon points="200,152 214,230 292,245 214,260 200,338 186,260 108,245 186,230" fill="#FDE68A"/>
+  <circle cx="95" cy="145" r="2.5" fill="#E2E8F0"/>
+  <circle cx="310" cy="165" r="2" fill="#E2E8F0"/>
+  <circle cx="120" cy="360" r="2" fill="#E2E8F0"/>
+  <circle cx="290" cy="340" r="3" fill="#38BDF8"/>
+  <text x="200" y="76" text-anchor="middle" fill="#F59E0B" font-family="serif" font-size="13" letter-spacing="4">SUNSAKI</text>
+  <text x="200" y="446" text-anchor="middle" fill="#F8FAFC" font-family="serif" font-weight="700" font-size="30">GEMA DI BALIK</text>
+  <text x="200" y="484" text-anchor="middle" fill="#FDE68A" font-family="serif" font-weight="700" font-size="34">BINTANG</text>
+  <text x="200" y="538" text-anchor="middle" fill="#94A3B8" font-family="sans-serif" font-size="12">FANTASI • PETUALANGAN</text>
+</svg>

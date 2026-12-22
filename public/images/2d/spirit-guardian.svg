@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900">
+  <defs>
+    <radialGradient id="spiritBg" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#312E81"/>
+      <stop offset="60%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#090B10"/>
+    </radialGradient>
+    <linearGradient id="cloak" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#spiritBg)"/>
+  <!-- Mystic halo -->
+  <circle cx="600" cy="360" r="240" fill="none" stroke="#F59E0B" stroke-width="3" opacity="0.4" stroke-dasharray="16 12"/>
+  <circle cx="600" cy="360" r="195" fill="none" stroke="#818CF8" stroke-width="2" opacity="0.5"/>
+  <!-- Floating orbs -->
+  <circle cx="340" cy="280" r="22" fill="#38BDF8" opacity="0.7"/>
+  <circle cx="860" cy="260" r="26" fill="#FBBF24" opacity="0.75"/>
+  <circle cx="390" cy="540" r="14" fill="#A5B4FC" opacity="0.6"/>
+  <!-- Character silhouette & stylized portrait -->
+  <path d="M440 840 C445 610, 505 510, 600 510 C695 510, 755 610, 760 840 Z" fill="url(#cloak)"/>
+  <path d="M485 840 C495 660, 535 550, 600 550 C665 550, 705 660, 715 840 Z" fill="#1E293B"/>
+  <!-- Hair back -->
+  <path d="M485 380 C475 260, 530 190, 600 190 C670 190, 725 260, 715 380 L745 505 L665 480 L535 480 L455 505 Z" fill="#0F172A"/>
+  <!-- Face -->
+  <ellipse cx="600" cy="360" rx="82" ry="96" fill="#FDE68A" opacity="0.92"/>
+  <!-- Mask / Crown -->
+  <path d="M510 295 Q600 225 690 295 L660 325 Q600 295 540 325 Z" fill="#F8FAFC" stroke="#F59E0B" stroke-width="4"/>
+  <!-- Eyes -->
+  <ellipse cx="568" cy="366" rx="14" ry="8" fill="#0F172A"/>
+  <ellipse cx="632" cy="366" rx="14" ry="8" fill="#0F172A"/>
+  <circle cx="570" cy="366" r="4" fill="#38BDF8"/>
+  <circle cx="634" cy="366" r="4" fill="#38BDF8"/>
+  <!-- Scarf -->
+  <path d="M518 445 Q600 485 682 445 L710 520 Q600 555 490 520 Z" fill="#DC2626"/>
+</svg>

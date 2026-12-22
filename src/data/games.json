@@ -1,0 +1,190 @@
+[
+  {
+    "id": "game-aether-drift",
+    "slug": "aether-drift",
+    "title": "Aether Drift",
+    "logo": "images/games/aether-drift-logo.svg",
+    "thumbnail": "images/games/aether-drift-thumb.svg",
+    "genres": ["Arcade", "Space Action"],
+    "creationCategory": "Game Jam",
+    "playableUrl": "games/aether-drift/index.html",
+    "controlsHint": "Gunakan WASD / Tombol Panah atau geser mouse / sentuh layar untuk mengemudikan pesawat.",
+    "developer": "SunSaKi (Denis Firmansyah)",
+    "year": "2025",
+    "isPublished": true,
+    "publisher": {
+      "name": "Nusantara Indie Collective",
+      "url": "https://itch.io"
+    },
+    "releaseDate": "18 November 2025",
+    "publishLinks": [
+      {
+        "platform": "itch.io",
+        "url": "https://itch.io",
+        "label": "Mainkan di itch.io"
+      },
+      {
+        "platform": "Steam",
+        "url": "https://store.steampowered.com",
+        "label": "Halaman Store Steam"
+      }
+    ],
+    "platforms": ["Web Browser (HTML5)", "Windows (64-bit)", "Linux"],
+    "platformAvailability": [
+      {
+        "platform": "Web Browser (HTML5)",
+        "icon": "globe",
+        "minSpecs": {
+          "os": "Chrome / Edge / Firefox modern",
+          "memory": "2 GB RAM",
+          "graphics": "Canvas 2D / WebGL 2.0",
+          "notes": "Tanpa instalasi, mendukung sentuh"
+        }
+      },
+      {
+        "platform": "Windows (64-bit)",
+        "icon": "windows",
+        "minSpecs": {
+          "os": "Windows 10 64-bit",
+          "processor": "Dual-Core 2.0 GHz",
+          "memory": "2 GB RAM",
+          "graphics": "DirectX 11 / WebGL",
+          "storage": "50 MB"
+        }
+      },
+      {
+        "platform": "Linux",
+        "icon": "linux",
+        "minSpecs": {
+          "os": "Ubuntu 20.04+ / Debian 11+",
+          "processor": "Dual-Core 2.0 GHz",
+          "memory": "2 GB RAM",
+          "graphics": "OpenGL 3.3 / Vulkan",
+          "storage": "50 MB"
+        }
+      }
+    ],
+    "specs": {
+      "os": "Browser Modern (Chrome, Edge, Firefox) atau Windows 10+",
+      "processor": "Dual-Core 2.0 GHz ke atas",
+      "memory": "2 GB RAM",
+      "graphics": "Mendukung Canvas 2D / WebGL 2.0",
+      "storage": "50 MB ruang kosong",
+      "notes": "Versi browser dapat langsung dimainkan tanpa instalasi dan mendukung layar sentuh."
+    },
+    "about": [
+      "Aether Drift adalah game arcade berkecepatan tinggi yang lahir dalam ajang Game Jam 48 jam. Pemain berperan sebagai pilot penambang kristal Aether di tengah sabuk asteroid yang terus mempercepat laju bahaya.",
+      "Kumpulkan kristal biru untuk poin standar dan kristal emas langka untuk bonus skor berlipat, sambil mempertahankan tiga lapis perisai pesawat selama mungkin."
+    ],
+    "features": [
+      "Kontrol responsif via keyboard (WASD/Panah) maupun pointer mouse/touch",
+      "Skala kesulitan dinamis yang meningkat seiring perolehan skor",
+      "Penyimpanan skor tertinggi lokal (Local High Score)"
+    ]
+  },
+  {
+    "id": "game-chrono-grid",
+    "slug": "chrono-grid",
+    "title": "Chrono Grid",
+    "logo": "images/games/chrono-grid-logo.svg",
+    "thumbnail": "images/games/chrono-grid-thumb.svg",
+    "genres": ["Puzzle", "Logika"],
+    "creationCategory": "Bootcamp",
+    "playableUrl": "games/chrono-grid/index.html",
+    "controlsHint": "Klik kotak pada grid 5x5 untuk membalik status kotak tersebut beserta empat tetangganya.",
+    "developer": "SunSaKi (Denis Firmansyah)",
+    "year": "2025",
+    "isPublished": true,
+    "releaseDate": "10 Desember 2025",
+    "publishLinks": [
+      {
+        "platform": "itch.io",
+        "url": "https://itch.io",
+        "label": "Lihat Halaman itch.io"
+      }
+    ],
+    "platforms": ["Web Browser (HTML5)", "Mobile Web"],
+    "platformAvailability": [
+      {
+        "platform": "Web Browser (HTML5)",
+        "icon": "globe",
+        "minSpecs": {
+          "os": "Browser desktop modern",
+          "processor": "1.5 GHz+",
+          "memory": "1 GB RAM",
+          "graphics": "Standar Web",
+          "storage": "10 MB cache"
+        }
+      },
+      {
+        "platform": "Mobile Web",
+        "icon": "android",
+        "minSpecs": {
+          "os": "Android 9+ / iOS 14+",
+          "memory": "1 GB RAM",
+          "notes": "Responsif layar sentuh"
+        }
+      }
+    ],
+    "specs": {
+      "os": "Semua OS dengan Browser Modern",
+      "processor": "1.5 GHz+",
+      "memory": "1 GB RAM",
+      "graphics": "Standar Web",
+      "storage": "10 MB (Cloud / Web)",
+      "notes": "Dirilis secara independen (self-published) sebagai proyek kelulusan bootcamp."
+    },
+    "about": [
+      "Chrono Grid adalah permainan teka-teki logika minimalis di mana setiap klik memicu reaksi berantai pada node sirkuit di sekelilingnya.",
+      "Tantangan utama game ini adalah menemukan urutan aktivasi paling efisien dengan jumlah langkah seminimal mungkin untuk menyalakan seluruh 25 node di setiap level."
+    ],
+    "features": [
+      "5 level bertahap dengan tingkat kompleksitas pola yang meningkat",
+      "Penghitung langkah real-time untuk menguji efisiensi strategi",
+      "Tombol reset instan pada setiap tahapan"
+    ]
+  },
+  {
+    "id": "game-starlight-dodger",
+    "slug": "starlight-dodger",
+    "title": "Starlight Dodger",
+    "logo": "images/games/starlight-dodger-logo.svg",
+    "thumbnail": "images/games/starlight-dodger-thumb.svg",
+    "genres": ["Survival", "Casual"],
+    "creationCategory": "Keisengan Sendiri",
+    "playableUrl": "games/starlight-dodger/index.html",
+    "controlsHint": "Gunakan Panah Kiri/Kanan atau gerakkan mouse melingkar untuk memutar perisai orbit.",
+    "developer": "SunSaKi (Denis Firmansyah)",
+    "year": "2026",
+    "isPublished": false,
+    "platforms": ["Web Browser (HTML5)"],
+    "platformAvailability": [
+      {
+        "platform": "Web Browser (HTML5)",
+        "icon": "globe",
+        "minSpecs": {
+          "os": "Browser desktop / mobile modern",
+          "memory": "512 MB RAM",
+          "graphics": "Canvas 2D",
+          "notes": "Prototipe ringan tanpa instalasi"
+        }
+      }
+    ],
+    "specs": {
+      "os": "Browser Desktop / Mobile",
+      "processor": "Standar",
+      "memory": "512 MB RAM",
+      "graphics": "Canvas 2D",
+      "storage": "Tidak perlu instalasi",
+      "notes": "Prototipe eksperimental pribadi yang dibuat di waktu luang untuk menguji kontrol rotasi orbital."
+    },
+    "about": [
+      "Starlight Dodger berawal dari keisengan bereksperimen dengan mekanik pertahanan melingkar (orbital shield).",
+      "Putar perisai di sekeliling inti bintang untuk menyerap cahaya bintang kuning sekaligus memantulkan meteor merah yang mendekat dari segala penjuru."
+    ],
+    "features": [
+      "Mekanik rotasi 360 derajat yang halus",
+      "Sesi permainan cepat cocok untuk rehat sejenak"
+    ]
+  }
+]

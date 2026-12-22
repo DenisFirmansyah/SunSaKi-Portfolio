@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900">
+  <rect width="1200" height="900" fill="#0D1321"/>
+  <circle cx="960" cy="180" r="240" fill="#818CF8" opacity="0.08"/>
+  <!-- Isometric floor -->
+  <polygon points="600,260 980,455 600,650 220,455" fill="#1E293B" stroke="#334155" stroke-width="4"/>
+  <!-- Left wall -->
+  <polygon points="220,455 600,260 600,80 220,275" fill="#162033" stroke="#334155" stroke-width="3"/>
+  <!-- Right wall -->
+  <polygon points="600,260 980,455 980,275 600,80" fill="#111827" stroke="#334155" stroke-width="3"/>
+  <!-- Window on right wall -->
+  <polygon points="710,255 860,332 860,210 710,133" fill="#0F172A" stroke="#38BDF8" stroke-width="3"/>
+  <circle cx="810" cy="230" r="24" fill="#FDE68A" opacity="0.8"/>
+  <!-- Desk -->
+  <polygon points="440,420 650,312 720,348 510,456" fill="#D97706"/>
+  <polygon points="440,420 510,456 510,515 440,479" fill="#92400E"/>
+  <polygon points="510,456 720,348 720,407 510,515" fill="#78350F"/>
+  <!-- Monitor -->
+  <polygon points="525,380 635,323 635,255 525,312" fill="#0B1120" stroke="#38BDF8" stroke-width="4"/>
+  <!-- Rug -->
+  <polygon points="600,450 780,542 600,634 420,542" fill="#312E81" opacity="0.8" stroke="#818CF8" stroke-width="3"/>
+  <!-- Lamp glow -->
+  <circle cx="485" cy="360" r="46" fill="#F59E0B" opacity="0.22"/>
+  <circle cx="485" cy="360" r="12" fill="#FBBF24"/>
+</svg>

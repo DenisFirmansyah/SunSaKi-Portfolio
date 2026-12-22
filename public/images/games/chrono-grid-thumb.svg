@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <rect width="800" height="500" fill="#090D16"/>
+  <circle cx="400" cy="250" r="240" fill="#818CF8" opacity="0.1"/>
+  <!-- 3x3 glowing puzzle grid -->
+  <g transform="translate(260,110)">
+    <rect x="0" y="0" width="84" height="84" rx="14" fill="#1E293B" stroke="#334155" stroke-width="3"/>
+    <rect x="98" y="0" width="84" height="84" rx="14" fill="#6366F1"/>
+    <rect x="196" y="0" width="84" height="84" rx="14" fill="#1E293B" stroke="#334155" stroke-width="3"/>
+    <rect x="0" y="98" width="84" height="84" rx="14" fill="#6366F1"/>
+    <rect x="98" y="98" width="84" height="84" rx="14" fill="#F59E0B"/>
+    <rect x="196" y="98" width="84" height="84" rx="14" fill="#6366F1"/>
+    <rect x="0" y="196" width="84" height="84" rx="14" fill="#1E293B" stroke="#334155" stroke-width="3"/>
+    <rect x="98" y="196" width="84" height="84" rx="14" fill="#6366F1"/>
+    <rect x="196" y="196" width="84" height="84" rx="14" fill="#1E293B" stroke="#334155" stroke-width="3"/>
+  </g>
+  <text x="400" y="452" text-anchor="middle" fill="#F8FAFC" font-family="sans-serif" font-weight="800" font-size="34">CHRONO GRID</text>
+</svg>

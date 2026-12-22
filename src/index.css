@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-serif-reading: 'Lora', Georgia, serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #0A0B0E;
+    color: #F1F5F9;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.font-serif-reading {
+  font-family: var(--font-serif-reading);
+}
+
+/* Format teks kaya untuk Editor & Pembaca Novel */
+.novel-prose p {
+  margin-bottom: 1.25em;
+}
+
+.novel-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.novel-prose h2 {
+  font-family: var(--font-display);
+  font-size: 1.35em;
+  font-weight: 700;
+  margin-top: 1.5em;
+  margin-bottom: 0.6em;
+  line-height: 1.35;
+}
+
+.novel-prose h3 {
+  font-family: var(--font-display);
+  font-size: 1.12em;
+  font-weight: 700;
+  margin-top: 1.25em;
+  margin-bottom: 0.5em;
+  line-height: 1.4;
+}
+
+.novel-prose blockquote {
+  border-left: 2px solid rgba(245, 158, 11, 0.55);
+  padding-left: 1em;
+  margin: 1.25em 0;
+  font-style: italic;
+  opacity: 0.88;
+}
+
+.novel-prose ul {
+  list-style-type: disc;
+  padding-left: 1.5em;
+  margin: 1em 0;
+}
+
+.novel-prose ol {
+  list-style-type: decimal;
+  padding-left: 1.5em;
+  margin: 1em 0;
+}
+
+.novel-prose li {
+  margin-bottom: 0.4em;
+}
+
+.novel-prose hr {
+  border: 0;
+  text-align: center;
+  margin: 2em 0;
+  height: auto;
+}
+
+.novel-prose hr::after {
+  content: '•  •  •';
+  letter-spacing: 0.35em;
+  font-size: 0.75em;
+  opacity: 0.45;
+}
+
+.novel-prose strong,
+.novel-prose b {
+  font-weight: 700;
+}
+
+.novel-prose em,
+.novel-prose i {
+  font-style: italic;
+}
+
+.novel-prose u {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.novel-prose s,
+.novel-prose strike {
+  text-decoration: line-through;
+  opacity: 0.8;
+}
+
+/* Scrollbar halus */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #242936;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #363E52;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-in {
+  animation: modalFadeIn 0.18s ease-out forwards;
+}

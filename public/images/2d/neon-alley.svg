@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="sky2d" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090D1A"/>
+      <stop offset="60%" stop-color="#1E1B4B"/>
+      <stop offset="100%" stop-color="#311042"/>
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#05070C"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#sky2d)"/>
+  <!-- Moon / Neon orb -->
+  <circle cx="600" cy="240" r="110" fill="#F43F5E" opacity="0.22"/>
+  <circle cx="600" cy="240" r="78" fill="#FB7185" opacity="0.35"/>
+  <!-- City silhouettes -->
+  <rect x="40" y="130" width="210" height="520" fill="#0B1020"/>
+  <rect x="260" y="210" width="160" height="440" fill="#11162B"/>
+  <rect x="780" y="180" width="175" height="470" fill="#11162B"/>
+  <rect x="965" y="110" width="205" height="540" fill="#0B1020"/>
+  <!-- Neon signs -->
+  <rect x="175" y="240" width="54" height="190" rx="6" fill="#090B10" stroke="#22D3EE" stroke-width="4"/>
+  <text x="202" y="300" text-anchor="middle" fill="#22D3EE" font-family="sans-serif" font-weight="700" font-size="24">茶</text>
+  <text x="202" y="340" text-anchor="middle" fill="#22D3EE" font-family="sans-serif" font-weight="700" font-size="24">屋</text>
+  <text x="202" y="380" text-anchor="middle" fill="#F59E0B" font-family="sans-serif" font-weight="700" font-size="24">電</text>
+  <rect x="805" y="280" width="120" height="48" rx="6" fill="#090B10" stroke="#F43F5E" stroke-width="4"/>
+  <text x="865" y="311" text-anchor="middle" fill="#FB7185" font-family="sans-serif" font-weight="700" font-size="20">ARCADE</text>
+  <!-- Alley floor -->
+  <polygon points="420,630 780,630 1200,900 0,900" fill="url(#road)"/>
+  <!-- Wet reflections -->
+  <ellipse cx="320" cy="790" rx="80" ry="18" fill="#22D3EE" opacity="0.25"/>
+  <ellipse cx="830" cy="760" rx="95" ry="20" fill="#F43F5E" opacity="0.25"/>
+  <ellipse cx="600" cy="835" rx="140" ry="22" fill="#F59E0B" opacity="0.2"/>
+  <!-- Silhouette figure -->
+  <circle cx="600" cy="600" r="18" fill="#020617"/>
+  <path d="M582 622 L618 622 L626 706 L574 706 Z" fill="#020617"/>
+  <line x1="590" y1="706" x2="585" y2="755" stroke="#020617" stroke-width="10"/>
+  <line x1="610" y1="706" x2="615" y2="755" stroke="#020617" stroke-width="10"/>
+  <!-- Rain streaks -->
+  <g stroke="#94A3B8" stroke-width="1.5" opacity="0.3">
+    <line x1="150" y1="60" x2="130" y2="140"/>
+    <line x1="390" y1="120" x2="370" y2="210"/>
+    <line x1="710" y1="90" x2="690" y2="180"/>
+    <line x1="940" y1="180" x2="920" y2="270"/>
+    <line x1="510" y1="440" x2="490" y2="530"/>
+  </g>
+</svg>

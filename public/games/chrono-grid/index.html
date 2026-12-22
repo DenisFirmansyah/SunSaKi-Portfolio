@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chrono Grid — SunSaKi</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%;
+      background: #090d16; color: #f8fafc;
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 16px;
+    }
+    .top {
+      display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
+      justify-content: center; margin-bottom: 14px; font-size: 14px;
+    }
+    .badge {
+      background: #111827; border: 1px solid #334155;
+      padding: 6px 12px; border-radius: 999px; color: #cbd5e1;
+    }
+    .badge strong { color: #f59e0b; }
+    .grid {
+      display: grid; grid-template-columns: repeat(5, 52px); gap: 8px;
+      padding: 14px; border-radius: 16px; background: #111827; border: 1px solid #1e293b;
+    }
+    .cell {
+      width: 52px; height: 52px; border-radius: 10px; border: 1px solid #334155;
+      background: #1e293b; cursor: pointer; transition: all 0.16s ease;
+    }
+    .cell.on {
+      background: linear-gradient(135deg, #6366f1, #38bdf8);
+      border-color: #a5b4fc;
+      box-shadow: 0 0 14px rgba(99, 102, 241, 0.55);
+    }
+    .actions { display: flex; gap: 10px; margin-top: 14px; }
+    button.ctrl {
+      background: #1e293b; color: #e2e8f0; border: 1px solid #334155;
+      padding: 8px 14px; border-radius: 8px; font-weight: 600; cursor: pointer;
+    }
+    button.ctrl.primary { background: #f59e0b; color: #090b10; border-color: #f59e0b; }
+    .msg { margin-top: 10px; font-size: 13px; color: #94a3b8; min-height: 20px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div class="badge">Level: <strong id="lvl">1</strong>/5</div>
+    <div class="badge">Langkah: <strong id="moves">0</strong></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="actions">
+    <button class="ctrl" id="resetBtn">Ulangi Level</button>
+    <button class="ctrl primary" id="nextBtn" style="display:none;">Level Berikutnya →</button>
+  </div>
+  <div class="msg" id="msg">Nyalakan seluruh 25 node! Klik sebuah kotak untuk membalik status kotak &amp; tetangganya.</div>
+  <script>
+    const levels = [
+      [[2,2],[1,2],[3,2],[2,1],[2,3]],
+      [[1,1],[3,3],[1,3],[3,1],[2,2]],
+      [[0,2],[1,1],[1,3],[2,0],[2,4],[3,2],[4,2]],
+      [[0,0],[0,4],[2,2],[4,0],[4,4],[1,2],[3,2]],
+      [[0,1],[1,3],[2,0],[2,2],[3,4],[4,1],[4,3]]
+    ];
+    let currentLevel = 0;
+    let board = [];
+    let moves = 0;
+    const gridEl = document.getElementById('grid');
+    const lvlEl = document.getElementById('lvl');
+    const movesEl = document.getElementById('moves');
+    const msgEl = document.getElementById('msg');
+    const nextBtn = document.getElementById('nextBtn');
+
+    function toggleAt(b, r, c) {
+      const dirs = [[0,0],[1,0],[-1,0],[0,1],[0,-1]];
+      for (const [dr, dc] of dirs) {
+        const nr = r + dr, nc = c + dc;
+        if (nr >= 0 && nr < 5 && nc >= 0 && nc < 5) b[nr][nc] = !b[nr][nc];
+      }
+    }
+
+    function loadLevel(idx) {
+      currentLevel = idx;
+      moves = 0;
+      board = Array.from({ length: 5 }, () => Array(5).fill(true));
+      for (const [r, c] of levels[idx]) toggleAt(board, r, c);
+      nextBtn.style.display = 'none';
+      msgEl.textContent = 'Nyalakan seluruh 25 node! Klik kotak untuk membalik status kotak & tetangganya.';
+      render();
+    }
+
+    function checkWin() {
+      return board.every((row) => row.every(Boolean));
+    }
+
+    function render() {
+      lvlEl.textContent = currentLevel + 1;
+      movesEl.textContent = moves;
+      gridEl.innerHTML = '';
+      for (let r = 0; r < 5; r++) {
+        for (let c = 0; c < 5; c++) {
+          const btn = document.createElement('button');
+          btn.className = 'cell' + (board[r][c] ? ' on' : '');
+          btn.ariaLabel = `Baris ${r+1} Kolom ${c+1}`;
+          btn.addEventListener('click', () => {
+            if (checkWin()) return;
+            toggleAt(board, r, c);
+            moves++;
+            render();
+            if (checkWin()) {
+              if (currentLevel < levels.length - 1) {
+                msgEl.textContent = `Sirkuit selaras dalam ${moves} langkah!`;
+                nextBtn.style.display = 'inline-block';
+              } else {
+                msgEl.textContent = `Selamat! Semua 5 level Chrono Grid selesai!`;
+              }
+            }
+          });
+          gridEl.appendChild(btn);
+        }
+      }
+    }
+
+    document.getElementById('resetBtn').addEventListener('click', () => loadLevel(currentLevel));
+    nextBtn.addEventListener('click', () => loadLevel((currentLevel + 1) % levels.length));
+    loadLevel(0);
+  </script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+{
+  "penName": "SunSaKi",
+  "fullName": "Denis Firmansyah",
+  "headline": "Mahasiswa Multi-Disiplin: Web Developer, 3D & 2D Artist, Game Developer, Novelis, & Spesialis Tata Kelola Dokumen",
+  "bio": [
+    "Halo! Saya Denis Firmansyah, berkarya dengan nama pena SunSaKi. Saat ini saya aktif sebagai mahasiswa yang menggabungkan kemampuan rekayasa perangkat lunak, seni visual digital, perancangan game, dan penulisan fiksi dalam satu ekosistem kreatif.",
+    "Di luar dunia teknologi dan seni, saya juga terbiasa menangani pengurusan dokumen serta administrasi perkantoran secara rapi dan terstruktur menggunakan Microsoft Word, Excel, PowerPoint, hingga automasi template laporan."
+  ],
+  "location": "Indonesia",
+  "availability": "Terbuka untuk kolaborasi proyek, freelance, & magang",
+  "contacts": {
+    "email": "denisfirmansyah55@gmail.com",
+    "whatsappNumber": "+6282119303258",
+    "whatsappDisplay": "+62 821-1930-3258",
+    "instagramHandle": "_denizzf",
+    "linkedinName": "Denis Firmansyah",
+    "linkedinUrl": "https://www.linkedin.com/in/denis-firmansyah"
+  },
+  "skillGroups": [
+    {
+      "id": "web-dev",
+      "title": "Web Development",
+      "categoryKey": "website",
+      "icon": "code",
+      "summary": "Membangun aplikasi web responsif, antarmuka modern, dan portal interaktif dengan performa cepat.",
+      "skills": [
+        "HTML5 & CSS3",
+        "JavaScript / TypeScript",
+        "React & Vite",
+        "Tailwind CSS",
+        "REST API Integration",
+        "Git & GitHub Pages"
+      ]
+    },
+    {
+      "id": "artist-3d",
+      "title": "3D Artist",
+      "categoryKey": "3d",
+      "icon": "box",
+      "summary": "Pemodelan aset 3D prop, environment, hard-surface, UV unwrapping, hingga shading PBR siap pakai untuk game dan web.",
+      "skills": [
+        "Blender 3D",
+        "Hard-Surface Modeling",
+        "PBR Texturing",
+        "Low-Poly Optimization",
+        "Lighting & Rendering",
+        "glTF / GLB Pipeline"
+      ]
+    },
+    {
+      "id": "artist-2d",
+      "title": "2D Artist",
+      "categoryKey": "2d",
+      "icon": "palette",
+      "summary": "Ilustrasi digital, concept art lingkungan, desain karakter, serta aset UI/ikonografi bergaya modern.",
+      "skills": [
+        "Digital Illustration",
+        "Character & Prop Design",
+        "Environment Concept Art",
+        "Vector & Iconography",
+        "Color Grading",
+        "Sprite & UI Assets"
+      ]
+    },
+    {
+      "id": "game-dev",
+      "title": "Game Developer",
+      "categoryKey": "game",
+      "icon": "gamepad",
+      "summary": "Merancang mekanik gameplay, sistem UI, level design, hingga build HTML5/WebGL yang langsung dapat dimainkan di browser.",
+      "skills": [
+        "Game Design & Prototyping",
+        "HTML5 Canvas / WebGL",
+        "Godot / Unity Pipeline",
+        "C# & GDScript",
+        "Game Jam Rapid Dev",
+        "itch.io & Multi-Platform Build"
+      ]
+    },
+    {
+      "id": "novelist",
+      "title": "Novelis & Penulis Fiksi",
+      "categoryKey": "novel",
+      "icon": "book",
+      "summary": "Membangun worldbuilding, alur cerita multi-chapter, pengembangan karakter, dan penyuntingan naskah fiksi.",
+      "skills": [
+        "Worldbuilding",
+        "Plot & Chapter Structuring",
+        "Dialog & Karakterisasi",
+        "Fiksi Fantasi & Misteri",
+        "Penyuntingan Naskah",
+        "Manajemen Serialisasi"
+      ]
+    },
+    {
+      "id": "document-ops",
+      "title": "Pengurusan Dokumen & Administrasi",
+      "categoryKey": "dokumen",
+      "icon": "file-spreadsheet",
+      "summary": "Penyusunan dokumen resmi, analisis data spreadsheet, template otomatis, dan presentasi profesional yang rapi dan akurat.",
+      "skills": [
+        "Microsoft Word (Mail Merge & Tata Naskah)",
+        "Microsoft Excel (Rumus, Pivot, Rekap Data)",
+        "Microsoft PowerPoint",
+        "Google Docs & Sheets",
+        "Manajemen Arsip & PDF",
+        "Notulensi & Proposal Kegiatan"
+      ]
+    }
+  ]
+}
