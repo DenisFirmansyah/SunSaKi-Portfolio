@@ -1,3 +1,4 @@
+import { usePreferences } from '../../context/Preferences';
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
@@ -33,11 +34,23 @@ const WORK_CATEGORIES: WorkCategoryKey[] = [
   'novel',
 ];
 
+function Thumbnail({ src, alt }: { src: string; alt: string }) {
+  const { t } = usePreferences();
+  const [state, setState] = useState<'loading' | 'ready' | 'error'>(src ? 'loading' : 'error');
+  return <span className="thumbnail" aria-busy={state === 'loading'}>
+    {state === 'error' ? <span><ImageIcon />{t('Gambar tidak tersedia','Image unavailable')}</span> :
+      <img src={src} alt={alt} loading="lazy" onLoad={() => setState('ready')}
+        onError={() => setState('error')}
+        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />}
+  </span>;
+}
+
 export function LibrarySection({
   onSelectWebsite,
   onSelectModel3D,
   onSelectArtwork2D,
 }: LibrarySectionProps) {
+  const { t } = usePreferences();
   const { dataset } = usePortfolioData();
   const { showcase } = dataset.settings;
   const [searchParams, setSearchParams] = useSearchParams();
@@ -91,7 +104,7 @@ export function LibrarySection({
     count: number;
     icon: typeof Layers;
   }[] = [
-    { key: 'semua', label: 'Semua', count: totalVisible, icon: Layers },
+    { key: 'semua', label: t('Semua', 'All'), count: totalVisible, icon: Layers },
     ...(showcase.website
       ? [{ key: 'website' as LibraryTab, label: 'Website', count: dataset.websites.length, icon: Globe }]
       : []),
@@ -120,7 +133,7 @@ export function LibrarySection({
             Library
           </p>
           <h2 className="font-display mt-2 text-2xl font-bold text-white sm:text-3xl">
-            Karya Berdasarkan Kategori
+            {t('Koleksi Karya', 'Selected work')}
           </h2>
         </div>
 
@@ -136,7 +149,7 @@ export function LibrarySection({
                 onClick={() => handleSelectTab(tab.key)}
                 className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                   isActive
-                    ? 'border-white bg-white text-slate-950'
+                    ? 'border-white bg-ink text-page'
                     : 'border-white/[0.08] bg-transparent text-slate-400 hover:border-white/25 hover:text-white'
                 }`}
               >
@@ -165,15 +178,10 @@ export function LibrarySection({
                     key={item.id}
                     type="button"
                     onClick={() => onSelectWebsite(item)}
-                    className="group flex flex-col overflow-hidden rounded-xl border border-white/[0.08] bg-[#111318] text-left transition-colors hover:border-white/25 cursor-pointer"
+                    className="group flex flex-col overflow-hidden rounded-xl border border-white/[0.08] bg-panel text-left transition-colors hover:border-white/25 cursor-pointer"
                   >
-                    <div className="aspect-[16/10] w-full overflow-hidden bg-[#090B0E]">
-                      <img
-                        src={resolveAssetUrl(item.thumbnail)}
-                        alt={item.name}
-                        loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                      />
+                    <div className="aspect-[16/10] w-full overflow-hidden bg-inset">
+                      <Thumbnail key={item.thumbnail} src={resolveAssetUrl(item.thumbnail)} alt={item.name} />
                     </div>
                     <div className="flex flex-1 flex-col p-4">
                       <h4 className="font-display text-base font-semibold text-white group-hover:text-amber-300">
@@ -193,7 +201,7 @@ export function LibrarySection({
           {showCategory('3d') && (
             <div>
               <h3 className="font-display mb-5 text-lg font-semibold text-white">
-                Model 3D
+                {t('Model 3D','3D models')}
               </h3>
               <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {dataset.models3d.map((item) => (
@@ -201,18 +209,13 @@ export function LibrarySection({
                     key={item.id}
                     type="button"
                     onClick={() => onSelectModel3D(item)}
-                    className="group overflow-hidden rounded-xl border border-white/[0.08] bg-[#111318] text-left transition-colors hover:border-white/25 cursor-pointer"
+                    className="group overflow-hidden rounded-xl border border-white/[0.08] bg-panel text-left transition-colors hover:border-white/25 cursor-pointer"
                   >
-                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#090B0E]">
-                      <img
-                        src={resolveAssetUrl(item.thumbnail)}
-                        alt={item.name}
-                        loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                      />
+                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-inset">
+                      <Thumbnail key={item.thumbnail} src={resolveAssetUrl(item.thumbnail)} alt={item.name} />
                       <span
                         aria-hidden="true"
-                        className="absolute top-2.5 right-2.5 inline-flex h-7 w-7 items-center justify-center rounded-md border border-white/15 bg-[#0A0B0E]/80 text-slate-200 backdrop-blur-sm"
+                        className="absolute top-2.5 right-2.5 inline-flex h-7 w-7 items-center justify-center rounded-md border border-white/15 bg-page/80 text-slate-200 backdrop-blur-sm"
                       >
                         <Box className="h-3.5 w-3.5" />
                       </span>
@@ -232,7 +235,7 @@ export function LibrarySection({
           {showCategory('2d') && (
             <div>
               <h3 className="font-display mb-5 text-lg font-semibold text-white">
-                Karya 2D
+                {t('Karya 2D','2D artwork')}
               </h3>
               <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                 {dataset.artworks2d.map((item) => (
@@ -240,15 +243,10 @@ export function LibrarySection({
                     key={item.id}
                     type="button"
                     onClick={() => onSelectArtwork2D(item)}
-                    className="group overflow-hidden rounded-xl border border-white/[0.08] bg-[#111318] text-left transition-colors hover:border-white/25 cursor-pointer"
+                    className="group overflow-hidden rounded-xl border border-white/[0.08] bg-panel text-left transition-colors hover:border-white/25 cursor-pointer"
                   >
-                    <div className="aspect-[4/3] w-full overflow-hidden bg-[#090B0E]">
-                      <img
-                        src={resolveAssetUrl(item.thumbnail)}
-                        alt={item.name}
-                        loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                      />
+                    <div className="aspect-[4/3] w-full overflow-hidden bg-inset">
+                      <Thumbnail key={item.thumbnail} src={resolveAssetUrl(item.thumbnail)} alt={item.name} />
                     </div>
                     <div className="px-4 py-3">
                       <h4 className="font-display text-sm font-semibold text-white group-hover:text-amber-300">
@@ -272,15 +270,10 @@ export function LibrarySection({
                   <Link
                     key={game.id}
                     to={`/game/${game.slug}`}
-                    className="group flex flex-col overflow-hidden rounded-xl border border-white/[0.08] bg-[#111318] transition-colors hover:border-white/25"
+                    className="group flex flex-col overflow-hidden rounded-xl border border-white/[0.08] bg-panel transition-colors hover:border-white/25"
                   >
-                    <div className="aspect-[16/10] w-full overflow-hidden bg-[#090B0E]">
-                      <img
-                        src={resolveAssetUrl(game.thumbnail)}
-                        alt={game.title}
-                        loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                      />
+                    <div className="aspect-[16/10] w-full overflow-hidden bg-inset">
+                      <Thumbnail key={game.thumbnail} src={resolveAssetUrl(game.thumbnail)} alt={game.title} />
                     </div>
                     <div className="flex flex-1 flex-col justify-between p-4">
                       <div>
@@ -314,15 +307,10 @@ export function LibrarySection({
                   <Link
                     key={novel.id}
                     to={`/novel/${novel.slug}`}
-                    className="group flex flex-col overflow-hidden rounded-xl border border-white/[0.08] bg-[#111318] transition-colors hover:border-white/25"
+                    className="group flex flex-col overflow-hidden rounded-xl border border-white/[0.08] bg-panel transition-colors hover:border-white/25"
                   >
-                    <div className="aspect-[2/3] w-full overflow-hidden bg-[#090B0E]">
-                      <img
-                        src={resolveAssetUrl(novel.cover)}
-                        alt={novel.title}
-                        loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                      />
+                    <div className="aspect-[2/3] w-full overflow-hidden bg-inset">
+                      <Thumbnail key={novel.cover} src={resolveAssetUrl(novel.cover)} alt={novel.title} />
                     </div>
                     <div className="p-4">
                       <h4 className="font-display text-sm font-semibold text-white group-hover:text-amber-300">

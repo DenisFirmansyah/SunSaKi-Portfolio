@@ -1,105 +1,75 @@
-import { ArrowDownRight } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowDown, BookOpen, Box, Gamepad2, Globe, Image, Mail, Trophy, Waves } from 'lucide-react';
 import { usePortfolioData } from '../../context/PortfolioDataContext';
+import { usePreferences } from '../../context/Preferences';
+import { resolveAssetUrl } from '../../utils/assetUrl';
+
+function TypedTitle({ title }: { title: string }) {
+  const [count, setCount] = useState(0);
+  useEffect(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setCount(title.length);
+      return;
+    }
+    let index = 0;
+    const timer = setInterval(() => {
+      setCount(++index);
+      if (index >= title.length) clearInterval(timer);
+    }, 37);
+    return () => clearInterval(timer);
+  }, [title]);
+  return <p className="typed">
+    <span className="invisible">{title}</span>
+    <span aria-hidden="true" className="absolute inset-0">{title.slice(0, count)}<i /></span>
+    <span className="sr-only">{title}</span>
+  </p>;
+}
 
 export function HeroSection() {
-  const { dataset } = usePortfolioData();
-  const {
-    profile,
-    settings,
-    websites,
-    models3d,
-    artworks2d,
-    games,
-    novels,
-    achievements,
-  } = dataset;
-
-  const visibleAchievementsCount = achievements.filter(
-    (item) => settings.achievements[item.category]
-  ).length;
-
+  const { dataset, defaultDataset } = usePortfolioData();
+  const { t } = usePreferences();
+  const { profile, settings, websites, models3d, artworks2d, games, novels, achievements } = dataset;
+  const { showcase } = settings;
   const stats = [
-    ...(settings.showcase.website ? [{ label: 'Website', value: websites.length }] : []),
-    ...(settings.showcase['3d'] ? [{ label: 'Model 3D', value: models3d.length }] : []),
-    ...(settings.showcase['2d'] ? [{ label: 'Karya 2D', value: artworks2d.length }] : []),
-    ...(settings.showcase.game ? [{ label: 'Game', value: games.length }] : []),
-    ...(settings.showcase.novel ? [{ label: 'Novel', value: novels.length }] : []),
-    ...(Object.values(settings.achievements).some(Boolean)
-      ? [{ label: 'Pencapaian', value: visibleAchievementsCount }]
-      : []),
-  ];
+    { show: showcase.website, label: 'Website', count: websites.length, Icon: Globe },
+    { show: showcase['3d'], label: t('Model 3D','3D models'), count: models3d.length, Icon: Box },
+    { show: showcase['2d'], label: t('Karya 2D','2D artwork'), count: artworks2d.length, Icon: Image },
+    { show: showcase.game, label: 'Game', count: games.length, Icon: Gamepad2 },
+    { show: showcase.novel, label: 'Novel', count: novels.length, Icon: BookOpen },
+    { show: Object.values(settings.achievements).some(Boolean), label: t('Pencapaian','Achievements'),
+      count: achievements.filter(a => settings.achievements[a.category]).length, Icon: Trophy },
+  ].filter(stat => stat.show);
+  const title = t(profile.headline, profile.headline.replace('Novelis', 'Novelist'));
+  const scroll = (id: string) => document.getElementById(id)?.scrollIntoView();
 
-  const hasShowcase = Object.values(settings.showcase).some(Boolean);
-
-  const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  return (
-    <section
-      id="tentang"
-      className="border-b border-white/[0.08] py-16 sm:py-24"
-    >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-slate-400">
-            <span className="text-amber-400">{profile.penName}</span>
-            <span>•</span>
-            <span>{profile.location}</span>
-            <span>•</span>
-            <span>{profile.availability}</span>
-          </div>
-
-          <h1 className="font-display mt-4 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
-            {profile.fullName}
-          </h1>
-
-          <p className="mt-4 text-base font-medium leading-relaxed text-slate-300 sm:text-lg">
-            {profile.headline}
-          </p>
-
-          <div className="mt-6 space-y-3 text-sm leading-relaxed text-slate-400 sm:text-base">
-            {profile.bio.map((paragraph, idx) => (
-              <p key={idx}>{paragraph}</p>
-            ))}
-          </div>
-
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            {hasShowcase && (
-              <button
-                type="button"
-                onClick={() => scrollTo('karya')}
-                className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-slate-950 transition-colors hover:bg-slate-200 cursor-pointer"
-              >
-                Lihat Karya
-                <ArrowDownRight className="h-4 w-4" />
-              </button>
-            )}
-            <button
-              type="button"
-              onClick={() => scrollTo('keahlian')}
-              className="rounded-lg border border-white/15 px-5 py-2.5 text-sm font-medium text-slate-300 transition-colors hover:border-white/30 hover:text-white cursor-pointer"
-            >
-              Daftar Keahlian
-            </button>
+  return <section id="tentang">
+    <div className="seascape">
+      <div className="hero-inner mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="intro">
+          <div className="eyebrow"><Waves size={23} /> {t('Portofolio','Portfolio')}</div>
+          <h1>{profile.fullName}</h1>
+          <TypedTitle title={title} key={title} />
+          {profile.bio.map((p, i) => <p key={i} className="bio">{p === defaultDataset.profile.bio[0]
+            ? t(p, 'I’m a student who builds web apps, creates illustrations and 3D models, develops games, and writes fiction under the pen name SunSaKi.') : p}</p>)}
+          <div className="actions">
+            {Object.values(showcase).some(Boolean) && <button onClick={() => scroll('karya')}>
+              {t('Lihat Karya','View work')} <ArrowDown size={17}/>
+            </button>}
+            <button onClick={() => scroll('kontak')}><Mail size={17}/> {t('Hubungi Saya','Contact me')}</button>
           </div>
         </div>
-
-        {stats.length > 0 && (
-          <div className="mt-14 grid grid-cols-2 gap-6 border-t border-white/[0.08] pt-8 sm:grid-cols-3 lg:grid-cols-6">
-            {stats.map((st) => (
-              <div key={st.label}>
-                <span className="font-display block text-2xl font-bold text-white">
-                  {st.value}
-                </span>
-                <span className="mt-0.5 block text-xs text-slate-400">
-                  {st.label}
-                </span>
-              </div>
-            ))}
-          </div>
-        )}
+        <div className="portrait">
+          <div className="compass" aria-hidden="true" />
+          <img src={resolveAssetUrl('Denis F.png')} alt={profile.fullName} fetchPriority="high"/>
+        </div>
       </div>
-    </section>
-  );
+    </div>
+    {stats.length > 0 && <div className="statistics">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        {stats.map(({label, count, Icon}) => <div key={label}>
+          <Icon/><strong>{count}</strong><span>{label}</span>
+        </div>)}
+      </div>
+    </div>}
+  </section>;
 }

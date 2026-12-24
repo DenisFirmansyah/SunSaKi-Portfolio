@@ -7,11 +7,17 @@
     "novel": true
   },
   "achievements": {
-    "website": true,
+    "website": false,
     "3d": false,
-    "2d": true,
-    "game": true,
-    "novel": true,
-    "dokumen": true
-  }
+    "2d": false,
+    "game": false,
+    "novel": false,
+    "dokumen": false
+  },
+  "hiddenSkills": {
+    "artist-3d": []
+  },
+  "hiddenGroups": [
+    "artist-3d"
+  ]
 }

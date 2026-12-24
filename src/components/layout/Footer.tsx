@@ -1,7 +1,7 @@
+import { usePreferences } from '../../context/Preferences';
 import { Link } from 'react-router-dom';
 import {
   ArrowUpRight,
-  Instagram,
   Linkedin,
   Mail,
   MessageCircle,
@@ -9,24 +9,23 @@ import {
 } from 'lucide-react';
 import { usePortfolioData } from '../../context/PortfolioDataContext';
 import {
-  buildInstagramUrl,
   buildMailtoUrl,
   buildWhatsAppUrl,
 } from '../../utils/assetUrl';
 
 export function Footer() {
+  const { t } = usePreferences();
   const { dataset } = usePortfolioData();
   const { penName, fullName, contacts } = dataset.profile;
 
   const emailHref = buildMailtoUrl(
     contacts.email,
-    `Halo ${penName} (${fullName}) — Kolaborasi / Pertanyaan Portofolio`
+    t(`Halo ${penName} (${fullName}) — Kolaborasi / Pertanyaan Portofolio`, `Hello ${penName} — Portfolio inquiry`)
   );
   const waHref = buildWhatsAppUrl(
     contacts.whatsappNumber,
-    `Halo ${fullName} (${penName}), saya melihat portofolio Anda dan ingin berdiskusi.`
+    t(`Halo ${fullName} (${penName}), saya melihat portofolio Anda dan ingin berdiskusi.`, `Hello ${fullName}, I saw your portfolio and would like to discuss a project.`)
   );
-  const igHref = buildInstagramUrl(contacts.instagramHandle);
   const linkedinHref = contacts.linkedinUrl;
 
   const links = [
@@ -45,13 +44,6 @@ export function Footer() {
       external: true,
     },
     {
-      label: 'Instagram',
-      value: contacts.instagramHandle,
-      href: igHref,
-      icon: Instagram,
-      external: true,
-    },
-    {
       label: 'LinkedIn',
       value: contacts.linkedinName,
       href: linkedinHref,
@@ -63,22 +55,21 @@ export function Footer() {
   return (
     <footer
       id="kontak"
-      className="border-t border-white/[0.08] bg-[#08090C] py-12 text-slate-400"
+      className="border-t border-white/[0.08] bg-inset py-12 text-slate-400"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-3">
             <h2 className="font-display text-lg font-bold text-white">
               {penName}
             </h2>
             <p className="mt-0.5 text-xs text-slate-500">{fullName}</p>
             <p className="mt-3 max-w-sm text-xs leading-relaxed text-slate-400">
-              Terbuka untuk kolaborasi web, aset 3D/2D, game, penulisan cerita,
-              atau pengurusan dokumen.
+              {t('Hubungi saya untuk membahas proyek atau kolaborasi.', 'Get in touch to discuss a project or collaboration.')}
             </p>
           </div>
 
-          <div className="grid gap-2.5 sm:grid-cols-2 lg:col-span-7">
+          <div className="grid gap-2.5 sm:grid-cols-3 lg:col-span-9">
             {links.map((item) => {
               const Icon = item.icon;
               return (
@@ -88,7 +79,7 @@ export function Footer() {
                   {...(item.external
                     ? { target: '_blank', rel: 'noopener noreferrer' }
                     : {})}
-                  className="group flex items-center justify-between rounded-xl border border-white/[0.08] bg-[#0F1116] px-4 py-3 transition-colors hover:border-white/25"
+                  className="group flex items-center justify-between rounded-xl border border-white/[0.08] bg-inset px-4 py-3 transition-colors hover:border-white/25"
                 >
                   <div className="flex min-w-0 items-center gap-3">
                     <Icon className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-amber-300" />
@@ -117,7 +108,7 @@ export function Footer() {
             className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] px-3 py-1.5 text-xs font-medium text-slate-400 transition-colors hover:border-white/25 hover:text-white"
           >
             <SlidersHorizontal className="h-3.5 w-3.5" />
-            Studio Data Owner
+            {t('Studio Data Owner', 'Owner studio')}
           </Link>
         </div>
       </div>

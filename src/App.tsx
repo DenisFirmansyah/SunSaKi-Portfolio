@@ -1,3 +1,4 @@
+import { Preferences } from './context/Preferences';
 import { lazy, Suspense, useEffect } from 'react';
 import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { PortfolioDataProvider } from './context/PortfolioDataContext';
@@ -22,10 +23,10 @@ function ScrollToTop() {
 
 export function App() {
   return (
-    <PortfolioDataProvider>
+    <Preferences><PortfolioDataProvider>
       <HashRouter>
         <ScrollToTop />
-        <div className="flex min-h-screen flex-col bg-[#0A0B0E] text-[#F1F5F9]">
+        <div className="flex min-h-screen flex-col bg-page text-ink">
           <Navbar />
           <div className="flex-1">
             <Routes>
@@ -56,7 +57,7 @@ export function App() {
           <Footer />
         </div>
       </HashRouter>
-    </PortfolioDataProvider>
+    </PortfolioDataProvider></Preferences>
   );
 }
 

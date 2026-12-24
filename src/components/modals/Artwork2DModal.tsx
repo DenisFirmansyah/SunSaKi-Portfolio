@@ -1,3 +1,4 @@
+import { usePreferences } from '../../context/Preferences';
 import { useEffect, useRef, useState } from 'react';
 import {
   Calendar,
@@ -19,6 +20,7 @@ interface Artwork2DModalProps {
 }
 
 export function Artwork2DModal({ artwork, onClose }: Artwork2DModalProps) {
+  const { t } = usePreferences();
   const [zoom, setZoom] = useState(1);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const [dragging, setDragging] = useState(false);
@@ -62,7 +64,7 @@ export function Artwork2DModal({ artwork, onClose }: Artwork2DModalProps) {
       onClick={onClose}
     >
       <div
-        className="animate-modal-in relative flex max-h-[94vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0E1015] shadow-2xl"
+        className="animate-modal-in relative flex max-h-[94vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-inset shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -76,7 +78,7 @@ export function Artwork2DModal({ artwork, onClose }: Artwork2DModalProps) {
                 {artwork.name}
               </h3>
               <p className="text-xs text-slate-400">
-                Penampil Karya 2D Penuh • Scroll / Tombol untuk Zoom
+                {t('Penampil Karya 2D Penuh • Scroll / Tombol untuk Zoom', 'Artwork viewer • Scroll or use the buttons to zoom')}
               </p>
             </div>
           </div>
@@ -84,7 +86,7 @@ export function Artwork2DModal({ artwork, onClose }: Artwork2DModalProps) {
           <button
             type="button"
             onClick={onClose}
-            aria-label="Tutup modal gambar 2D"
+            aria-label={t('Tutup modal gambar 2D', 'Close artwork')}
             className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 transition-colors hover:bg-white/15 hover:text-white cursor-pointer"
           >
             <X className="h-5 w-5" />
@@ -93,7 +95,7 @@ export function Artwork2DModal({ artwork, onClose }: Artwork2DModalProps) {
 
         <div className="grid min-h-0 flex-1 overflow-y-auto lg:grid-cols-12">
           {/* Full Image Viewer */}
-          <div className="relative flex flex-col border-b border-white/10 bg-[#070A11] lg:col-span-8 lg:border-r lg:border-b-0">
+          <div className="relative flex flex-col border-b border-white/10 bg-inset lg:col-span-8 lg:border-r lg:border-b-0">
             <div
               className={`relative flex h-[360px] w-full items-center justify-center overflow-hidden sm:h-[460px] lg:h-[540px] ${
                 zoom > 1 ? 'cursor-grab active:cursor-grabbing' : 'cursor-zoom-in'
@@ -135,7 +137,7 @@ export function Artwork2DModal({ artwork, onClose }: Artwork2DModalProps) {
               />
             </div>
 
-            <div className="flex items-center justify-between border-t border-white/10 bg-[#0B0F19] px-4 py-2.5">
+            <div className="flex items-center justify-between border-t border-white/10 bg-inset px-4 py-2.5">
               <span className="text-xs text-slate-400">
                 Pembesaran: <strong className="text-white">{Math.round(zoom * 100)}%</strong>
                 {zoom > 1 && ' • Seret gambar untuk menggeser'}
@@ -148,7 +150,7 @@ export function Artwork2DModal({ artwork, onClose }: Artwork2DModalProps) {
                   className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:bg-white/10 disabled:opacity-40 cursor-pointer"
                 >
                   <ZoomOut className="h-3.5 w-3.5" />
-                  Perkecil
+                  {t('Perkecil', 'Zoom out')}
                 </button>
                 <button
                   type="button"
@@ -157,7 +159,7 @@ export function Artwork2DModal({ artwork, onClose }: Artwork2DModalProps) {
                   className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:bg-white/10 disabled:opacity-40 cursor-pointer"
                 >
                   <ZoomIn className="h-3.5 w-3.5" />
-                  Perbesar
+                  {t('Perbesar', 'Zoom in')}
                 </button>
                 <button
                   type="button"
@@ -176,7 +178,7 @@ export function Artwork2DModal({ artwork, onClose }: Artwork2DModalProps) {
             <div className="space-y-5">
               <div>
                 <span className="text-[11px] font-bold tracking-widest text-pink-400 uppercase">
-                  Detail Gambar 2D
+                  {t('Detail Gambar 2D', 'Artwork details')}
                 </span>
                 <h4 className="font-display mt-1 text-xl font-bold text-white">
                   {artwork.name}
@@ -184,11 +186,11 @@ export function Artwork2DModal({ artwork, onClose }: Artwork2DModalProps) {
               </div>
 
               <dl className="space-y-4">
-                <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-[#121726] p-3.5">
+                <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-inset p-3.5">
                   <Calendar className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
                   <div>
                     <dt className="text-xs font-medium text-slate-400">
-                      Tanggal Dibuat
+                      {t('Tanggal Dibuat', 'Created')}
                     </dt>
                     <dd className="mt-0.5 text-sm font-semibold text-white">
                       {artwork.createdAt}
@@ -196,11 +198,11 @@ export function Artwork2DModal({ artwork, onClose }: Artwork2DModalProps) {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-[#121726] p-3.5">
+                <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-inset p-3.5">
                   <UserCheck className="mt-0.5 h-4 w-4 shrink-0 text-pink-400" />
                   <div>
                     <dt className="text-xs font-medium text-slate-400">
-                      Kontributor / Creator
+                      {t('Kontributor / Creator', 'Contributors')}
                     </dt>
                     <dd className="mt-0.5 text-sm font-semibold text-white">
                       {artwork.creator}
@@ -208,11 +210,11 @@ export function Artwork2DModal({ artwork, onClose }: Artwork2DModalProps) {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-[#121726] p-3.5">
+                <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-inset p-3.5">
                   <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
                   <div>
                     <dt className="text-xs font-medium text-slate-400">
-                      Hak Kepemilikan
+                      {t('Hak Kepemilikan', 'Ownership')}
                     </dt>
                     <dd className="mt-0.5 text-sm font-semibold text-white">
                       {artwork.ownership}
@@ -220,17 +222,17 @@ export function Artwork2DModal({ artwork, onClose }: Artwork2DModalProps) {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-[#121726] p-3.5">
+                <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-inset p-3.5">
                   <Wrench className="mt-0.5 h-4 w-4 shrink-0 text-indigo-400" />
                   <div className="min-w-0 flex-1">
                     <dt className="text-xs font-medium text-slate-400">
-                      Software yang Digunakan
+                      {t('Software yang Digunakan', 'Software')}
                     </dt>
                     <dd className="mt-2 flex flex-wrap gap-1.5">
                       {artwork.software.map((sw) => (
                         <span
                           key={sw}
-                          className="rounded-lg border border-white/10 bg-[#0B0E17] px-2.5 py-1 text-xs font-medium text-slate-200"
+                          className="rounded-lg border border-white/10 bg-inset px-2.5 py-1 text-xs font-medium text-slate-200"
                         >
                           {sw}
                         </span>

@@ -33,8 +33,3 @@ export function buildMailtoUrl(email: string, subject?: string, body?: string): 
   const query = params.length > 0 ? `?${params.join('&')}` : '';
   return `mailto:${email}${query}`;
 }
-
-export function buildInstagramUrl(handle: string): string {
-  const clean = handle.replace(/^@+/, '').trim();
-  return `https://instagram.com/${clean}`;
-}

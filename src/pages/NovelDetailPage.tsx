@@ -1,3 +1,4 @@
+import { usePreferences } from '../context/Preferences';
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
@@ -19,6 +20,7 @@ import {
 } from '../utils/assetUrl';
 
 export function NovelDetailPage() {
+  const { t } = usePreferences();
   const { slug } = useParams<{ slug: string }>();
   const { dataset } = usePortfolioData();
   const novel = dataset.novels.find((n) => n.slug === slug);
@@ -28,17 +30,17 @@ export function NovelDetailPage() {
     return (
       <main className="mx-auto max-w-4xl px-4 py-20 text-center sm:px-6">
         <h1 className="font-display text-3xl font-bold text-white">
-          Novel Tidak Ditemukan
+          {t('Novel Tidak Ditemukan', 'Novel not found')}
         </h1>
         <p className="mt-3 text-sm text-slate-400">
-          Karya novel yang Anda cari tidak tersedia atau telah dihapus.
+          {t('Karya novel yang Anda cari tidak tersedia atau telah dihapus.', 'This novel is no longer available.')}
         </p>
         <Link
           to="/?tab=novel"
           className="mt-6 inline-flex items-center gap-2 rounded-xl bg-amber-400 px-5 py-2.5 text-sm font-bold text-slate-950"
         >
           <ArrowLeft className="h-4 w-4" />
-          Kembali ke Library Novel
+          {t('Kembali ke Library Novel', 'Back to novels')}
         </Link>
       </main>
     );
@@ -51,7 +53,7 @@ export function NovelDetailPage() {
   );
   const mailHref = buildMailtoUrl(
     contacts.email,
-    `Permintaan Akses Baca Novel: ${novel.title}`,
+    `${t('Permintaan Akses Baca Novel', 'Reading access request')}: ${novel.title}`,
     `Halo ${penName},\n\nSaya melihat novel "${novel.title}" di website portofolio Anda dan ingin mengajukan permintaan akses baca.\n\nTerima kasih.`
   );
 
@@ -59,16 +61,16 @@ export function NovelDetailPage() {
     <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
       <Link
         to="/?tab=novel"
-        className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-[#111520] px-3.5 py-2 text-xs font-semibold text-slate-300 transition-colors hover:border-violet-400/40 hover:text-violet-300"
+        className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-panel px-3.5 py-2 text-xs font-semibold text-slate-300 transition-colors hover:border-violet-400/40 hover:text-violet-300"
       >
         <ArrowLeft className="h-4 w-4" />
-        Kembali ke Library Novel
+        {t('Kembali ke Library Novel', 'Back to novels')}
       </Link>
 
       {/* Novel Header / Detail */}
-      <section className="mt-6 grid gap-8 rounded-2xl border border-white/[0.08] bg-[#111318] p-6 sm:p-8 md:grid-cols-12">
+      <section className="mt-6 grid gap-8 rounded-2xl border border-white/[0.08] bg-panel p-6 sm:p-8 md:grid-cols-12">
         <div className="md:col-span-4">
-          <div className="mx-auto max-w-[260px] overflow-hidden rounded-2xl border border-white/15 bg-[#090B10] shadow-2xl md:max-w-none">
+          <div className="mx-auto max-w-[260px] overflow-hidden rounded-2xl border border-white/15 bg-inset shadow-2xl md:max-w-none">
             <img
               src={resolveAssetUrl(novel.cover)}
               alt={`Sampul ${novel.title}`}
@@ -90,7 +92,7 @@ export function NovelDetailPage() {
               ))}
               <span className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-3 py-0.5 text-xs font-medium text-slate-300">
                 <Calendar className="h-3 w-3 text-amber-400" />
-                Terbit {novel.publishYear}
+                {t('Terbit', 'Published')} {novel.publishYear}
               </span>
             </div>
 
@@ -103,7 +105,7 @@ export function NovelDetailPage() {
 
             <div className="mt-6">
               <h2 className="text-xs font-bold tracking-widest text-slate-400 uppercase">
-                Sinopsis
+                {t('Sinopsis', 'Synopsis')}
               </h2>
               <div className="mt-2.5 space-y-3 text-sm leading-relaxed text-slate-200 sm:text-base">
                 {novel.synopsis.map((para, idx) => (
@@ -120,7 +122,7 @@ export function NovelDetailPage() {
                 className="inline-flex items-center gap-2 rounded-xl bg-amber-400 px-5 py-2.5 text-sm font-bold text-slate-950 transition-colors hover:bg-amber-300"
               >
                 <BookOpen className="h-4 w-4" />
-                Mulai Membaca Chapter {novel.chapters[0].number}
+                {t('Mulai Membaca Chapter', 'Start reading chapter')} {novel.chapters[0].number}
               </Link>
             </div>
           )}
@@ -130,14 +132,14 @@ export function NovelDetailPage() {
       {/* Chapter List OR Access Request */}
       <section className="mt-8">
         {novel.isReadable ? (
-          <div className="rounded-2xl border border-white/[0.08] bg-[#111318] p-6 sm:p-8">
+          <div className="rounded-2xl border border-white/[0.08] bg-panel p-6 sm:p-8">
             <div className="flex items-center justify-between gap-4">
               <div>
                 <h2 className="font-display text-2xl font-bold text-white">
-                  Daftar Chapter
+                  {t('Daftar Chapter', 'Chapters')}
                 </h2>
                 <p className="mt-1 text-xs text-slate-400">
-                  Pilih chapter di bawah untuk mulai membaca.
+                  {t('Pilih chapter di bawah untuk mulai membaca.', 'Choose a chapter to start reading.')}
                 </p>
               </div>
               <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-slate-300">
@@ -145,7 +147,7 @@ export function NovelDetailPage() {
               </span>
             </div>
 
-            <div className="mt-5 divide-y divide-white/10 overflow-hidden rounded-2xl border border-white/10 bg-[#0B0E17]">
+            <div className="mt-5 divide-y divide-white/10 overflow-hidden rounded-2xl border border-white/10 bg-inset">
               {novel.chapters.map((ch) => (
                 <Link
                   key={ch.number}
@@ -171,12 +173,12 @@ export function NovelDetailPage() {
             </div>
           </div>
         ) : (
-          <div className="rounded-2xl border border-amber-400/25 bg-[#111318] p-7 text-center sm:p-10">
+          <div className="rounded-2xl border border-amber-400/25 bg-panel p-7 text-center sm:p-10">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-amber-400/35 bg-amber-500/15 text-amber-300">
               <Lock className="h-7 w-7" />
             </div>
             <h2 className="font-display mt-4 text-2xl font-bold text-white">
-              Akses Baca Terbatas
+              {t('Akses Baca Terbatas', 'Restricted access')}
             </h2>
             <p className="mx-auto mt-2.5 max-w-xl text-sm leading-relaxed text-slate-300">
               {novel.accessRequestNote ||
@@ -188,7 +190,7 @@ export function NovelDetailPage() {
               className="mt-6 inline-flex items-center gap-2 rounded-xl bg-amber-400 px-6 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-amber-500/20 transition-all hover:bg-amber-300 cursor-pointer"
             >
               <Mail className="h-4 w-4" />
-              Minta Akses Baca
+              {t('Minta Akses Baca', 'Request access')}
             </button>
           </div>
         )}
@@ -200,17 +202,17 @@ export function NovelDetailPage() {
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
           role="dialog"
           aria-modal="true"
-          aria-label="Minta Akses Baca Novel"
+          aria-label={t('Minta Akses Baca Novel', 'Request novel access')}
           onClick={() => setRequestModalOpen(false)}
         >
           <div
-            className="animate-modal-in w-full max-w-md rounded-3xl border border-white/15 bg-[#0F1420] p-6 shadow-2xl"
+            className="animate-modal-in w-full max-w-md rounded-3xl border border-white/15 bg-inset p-6 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4">
               <div>
                 <span className="text-xs font-bold tracking-wider text-amber-400 uppercase">
-                  Permintaan Akses
+                  {t('Permintaan Akses', 'Access request')}
                 </span>
                 <h3 className="font-display mt-1 text-xl font-bold text-white">
                   {novel.title}
@@ -219,7 +221,7 @@ export function NovelDetailPage() {
               <button
                 type="button"
                 onClick={() => setRequestModalOpen(false)}
-                aria-label="Tutup modal"
+                aria-label={t('Tutup modal', 'Close dialog')}
                 className="rounded-xl border border-white/10 bg-white/5 p-2 text-slate-300 hover:bg-white/15 hover:text-white cursor-pointer"
               >
                 <X className="h-4 w-4" />
@@ -227,8 +229,7 @@ export function NovelDetailPage() {
             </div>
 
             <p className="mt-3 text-sm leading-relaxed text-slate-300">
-              Pilih kanal di bawah ini untuk langsung mengirim pesan permintaan
-              akses baca kepada {penName} ({fullName}):
+              {t('Kirim permintaan akses kepada', 'Request access from')} {penName} ({fullName}):
             </p>
 
             <div className="mt-5 space-y-3">
@@ -240,7 +241,7 @@ export function NovelDetailPage() {
               >
                 <span className="inline-flex items-center gap-2.5">
                   <MessageCircle className="h-5 w-5 text-emerald-400" />
-                  Minta via WhatsApp
+                  {t('Minta via WhatsApp', 'Request via WhatsApp')}
                 </span>
                 <ExternalLink className="h-4 w-4" />
               </a>
@@ -251,7 +252,7 @@ export function NovelDetailPage() {
               >
                 <span className="inline-flex items-center gap-2.5">
                   <Mail className="h-5 w-5 text-amber-400" />
-                  Minta via Email
+                  {t('Minta via Email', 'Request by email')}
                 </span>
                 <ExternalLink className="h-4 w-4" />
               </a>
@@ -263,7 +264,7 @@ export function NovelDetailPage() {
                   rel="noopener noreferrer"
                   className="flex w-full items-center justify-between rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-sm font-semibold text-slate-200 transition-colors hover:bg-white/10"
                 >
-                  <span>Formulir Permintaan Eksternal</span>
+                  <span>{t('Formulir Permintaan Eksternal', 'External request form')}</span>
                   <ExternalLink className="h-4 w-4" />
                 </a>
               )}

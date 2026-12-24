@@ -1,3 +1,4 @@
+import { usePreferences } from './Preferences';
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import settingsJson from '../data/settings.json';
 import profileJson from '../data/profile.json';
@@ -42,6 +43,7 @@ function loadInitialDataset(): { data: PortfolioDataset; hasDraft: boolean } {
     if (!raw) return { data: DEFAULT_DATASET, hasDraft: false };
     const parsed = JSON.parse(raw) as Partial<PortfolioDataset>;
     const mergedSettings: VisibilitySettings = {
+      ...parsed.settings,
       showcase: {
         ...DEFAULT_DATASET.settings.showcase,
         ...(parsed.settings?.showcase ?? {}),
@@ -51,6 +53,9 @@ function loadInitialDataset(): { data: PortfolioDataset; hasDraft: boolean } {
         ...(parsed.settings?.achievements ?? {}),
       },
     };
+    if (parsed.profile?.headline?.startsWith('Mahasiswa Multi-Disiplin: Web Developer,')) {
+      parsed.profile.headline = profileJson.headline;
+    }
     return {
       data: {
         settings: mergedSettings,
@@ -70,13 +75,14 @@ function loadInitialDataset(): { data: PortfolioDataset; hasDraft: boolean } {
 }
 
 export function PortfolioDataProvider({ children }: { children: React.ReactNode }) {
+  const { english } = usePreferences();
   const initial = useMemo(() => loadInitialDataset(), []);
   const [dataset, setDataset] = useState<PortfolioDataset>(initial.data);
   const [isUsingLocalDraft, setIsUsingLocalDraft] = useState<boolean>(initial.hasDraft);
 
   useEffect(() => {
-    document.title = `${dataset.profile.penName} — Portofolio ${dataset.profile.fullName}`;
-  }, [dataset.profile.penName, dataset.profile.fullName]);
+    document.title = `${dataset.profile.penName} — ${english ? 'Portfolio' : 'Portofolio'} ${dataset.profile.fullName}`;
+  }, [english, dataset.profile.penName, dataset.profile.fullName]);
 
   const persistDraft = (next: PortfolioDataset) => {
     try {

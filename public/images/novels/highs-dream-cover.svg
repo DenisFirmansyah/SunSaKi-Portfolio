@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600">
+  <defs>
+    <linearGradient id="dusk" x2="0" y2="1">
+      <stop stop-color="#172969"/><stop offset=".52" stop-color="#9c8de4"/>
+      <stop offset=".76" stop-color="#ffadad"/><stop offset="1" stop-color="#ffdc9d"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#dusk)"/>
+  <circle cx="273" cy="395" r="73" fill="#fff5d0"/>
+  <path d="M25 336 Q213 340 306 215" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="7 8"/>
+  <path d="M263 210 L355 165 320 238 304 214 281 232 289 213Z" fill="#fff"/>
+  <path d="M289 213 L355 165 304 214 281 232Z" fill="#aac5fc"/>
+  <path d="M0 450H70V420H105V380H128V420H155V476H320V440H400V600H0Z" fill="#59519b"/>
+  <path d="M0 490H230V470H400V600H0Z" fill="#18285e"/>
+  <path d="M0 515H400" stroke="#ffcfa1" stroke-width="9" stroke-dasharray="15 8"/>
+  <g fill="white" text-anchor="middle" font-family="Georgia,serif">
+    <text x="200" y="116" font-size="52" font-style="italic">High’s Dream</text>
+    <text x="200" y="566" font-size="20" letter-spacing="6">SUNSAKI</text>
+  </g>
+</svg>

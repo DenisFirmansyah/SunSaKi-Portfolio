@@ -1,3 +1,4 @@
+import { usePreferences } from '../context/Preferences';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -131,6 +132,7 @@ function downloadJsonFile(fileName: string, data: unknown) {
 }
 
 export function EditorPage() {
+  const { t } = usePreferences();
   const { dataset, isUsingLocalDraft, updateSection, resetDraft } =
     usePortfolioData();
 
@@ -392,10 +394,10 @@ export function EditorPage() {
             className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 hover:text-white"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            Kembali ke Portofolio
+            {t('Kembali ke Portofolio', 'Back to portfolio')}
           </Link>
           <h1 className="font-display mt-2 text-2xl font-bold text-white sm:text-3xl">
-            Studio Data Owner
+            {t('Studio Data Owner', 'Owner studio')}
           </h1>
         </div>
 
@@ -405,7 +407,7 @@ export function EditorPage() {
             className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3.5 py-2 text-xs font-medium text-slate-200 hover:border-white/25 hover:text-white"
           >
             <Eye className="h-3.5 w-3.5" />
-            Pratinjau Situs
+            {t('Pratinjau Situs', 'Preview site')}
           </Link>
           {isUsingLocalDraft && (
             <button
@@ -427,12 +429,10 @@ export function EditorPage() {
       </div>
 
       {/* Info Banner */}
-      <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-white/[0.08] bg-[#111318] px-4 py-3 text-xs leading-relaxed text-slate-400">
+      <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-white/[0.08] bg-panel px-4 py-3 text-xs leading-relaxed text-slate-400">
         <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
         <p>
-          Perubahan di Studio disimpan sebagai pratinjau lokal di browser. Untuk
-          mempublikasikan secara permanen ke GitHub Pages, unduh berkas JSON
-          terkait dan ganti berkasnya di <code className="text-slate-200">src/data/</code> (atau gunakan tab Sinkronisasi GitHub).
+          {t('Perubahan hanya tersimpan di browser ini. Untuk menerbitkan, gunakan sinkronisasi GitHub atau unduh JSON dan ganti berkas terkait di', 'Changes are saved in this browser. To publish, use GitHub sync or download the JSON and replace the matching file in')} <code>src/data/</code>.
         </p>
       </div>
 
@@ -441,12 +441,12 @@ export function EditorPage() {
         {[
           {
             key: 'visibility' as StudioTab,
-            label: 'Visibilitas & Ringkasan',
+            label: t('Visibilitas & Ringkasan','Visibility & overview'),
             icon: SlidersHorizontal,
           },
           {
             key: 'novel-editor' as StudioTab,
-            label: 'Editor Novel (Word Mode)',
+            label: t('Editor Novel (Word Mode)','Novel editor (Word mode)'),
             icon: BookOpen,
           },
           {
@@ -467,7 +467,7 @@ export function EditorPage() {
               }}
               className={`inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                 active
-                  ? 'border-white bg-white text-slate-950'
+                  ? 'border-white bg-ink text-page'
                   : 'border-white/[0.08] text-slate-400 hover:border-white/25 hover:text-white'
               }`}
             >
@@ -493,16 +493,42 @@ export function EditorPage() {
       {/* TAB 1: VISIBILITAS & RINGKASAN */}
       {studioTab === 'visibility' && (
         <div className="mt-6 space-y-6">
+          <section className="rounded-2xl border border-white/[0.08] bg-panel p-5">
+            <h2 className="font-display text-lg font-bold">{t('Visibilitas Keahlian', 'Skill visibility')}</h2>
+            <p className="my-2 text-sm text-slate-400">{t('Pilih bidang atau keahlian untuk menampilkan atau menyembunyikannya. Pilihan tersimpan di settings.json dalam draf lokal.', 'Select a field or skill to change its visibility. Choices are saved in your local settings.json draft.')}</p>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {dataset.profile.skillGroups.map(({ id, title, skills }) => {
+                const { settings } = dataset;
+                const groups = settings.hiddenGroups ?? [];
+                const hidden = groups.includes(id);
+                const excluded = settings.hiddenSkills?.[id] ?? [];
+                const toggle = (list: string[], item: string) =>
+                  list.includes(item) ? list.filter(x => x !== item) : [...list, item];
+                return <div key={id} className="skill-controls">
+                  <button aria-pressed={!hidden} onClick={() => updateSection('settings', {
+                    ...settings, hiddenGroups: toggle(groups, id)
+                  })}>{title} · {hidden ? t('Tampilkan','Show') : t('Sembunyikan','Hide')}</button>
+                  <div className="mt-2 flex flex-wrap gap-1">
+                    {skills.map(skill => <button key={skill} disabled={hidden}
+                      aria-pressed={!excluded.includes(skill)}
+                      onClick={() => updateSection('settings', { ...settings,
+                        hiddenSkills: { ...settings.hiddenSkills, [id]: toggle(excluded, skill) }
+                      })}>{skill}</button>)}
+                  </div>
+                </div>;
+              })}
+            </div>
+          </section>
           <div className="grid gap-5 lg:grid-cols-2">
             {/* Showcase Toggles */}
-            <section className="rounded-2xl border border-white/[0.08] bg-[#111318] p-5">
+            <section className="rounded-2xl border border-white/[0.08] bg-panel p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h2 className="font-display text-base font-semibold text-white">
-                    Visibilitas Showcase Karya
+                    {t('Visibilitas Showcase Karya', 'Work visibility')}
                   </h2>
                   <p className="mt-0.5 text-xs text-slate-400">
-                    Aktifkan atau sembunyikan kategori pada Library Karya.
+                    {t('Aktifkan atau sembunyikan kategori pada Library Karya.', 'Choose which categories appear in the library.')}
                   </p>
                 </div>
                 <div className="flex gap-1.5 text-[11px]">
@@ -511,14 +537,14 @@ export function EditorPage() {
                     onClick={() => handleSetAllGroup('showcase', true)}
                     className="rounded-md border border-white/10 px-2 py-1 text-slate-300 hover:bg-white/5 cursor-pointer"
                   >
-                    Semua ON
+                    {t('Semua ON', 'Show all')}
                   </button>
                   <button
                     type="button"
                     onClick={() => handleSetAllGroup('showcase', false)}
                     className="rounded-md border border-white/10 px-2 py-1 text-slate-400 hover:bg-white/5 cursor-pointer"
                   >
-                    Semua OFF
+                    {t('Semua OFF', 'Hide all')}
                   </button>
                 </div>
               </div>
@@ -556,14 +582,14 @@ export function EditorPage() {
             </section>
 
             {/* Achievement Toggles */}
-            <section className="rounded-2xl border border-white/[0.08] bg-[#111318] p-5">
+            <section className="rounded-2xl border border-white/[0.08] bg-panel p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h2 className="font-display text-base font-semibold text-white">
-                    Visibilitas Pencapaian Karya
+                    {t('Visibilitas Pencapaian Karya', 'Achievement visibility')}
                   </h2>
                   <p className="mt-0.5 text-xs text-slate-400">
-                    Aktifkan atau sembunyikan kategori pada seksi Pencapaian.
+                    {t('Aktifkan atau sembunyikan kategori pada seksi Pencapaian.', 'Choose which achievement categories appear.')}
                   </p>
                 </div>
                 <div className="flex gap-1.5 text-[11px]">
@@ -572,14 +598,14 @@ export function EditorPage() {
                     onClick={() => handleSetAllGroup('achievements', true)}
                     className="rounded-md border border-white/10 px-2 py-1 text-slate-300 hover:bg-white/5 cursor-pointer"
                   >
-                    Semua ON
+                    {t('Semua ON', 'Show all')}
                   </button>
                   <button
                     type="button"
                     onClick={() => handleSetAllGroup('achievements', false)}
                     className="rounded-md border border-white/10 px-2 py-1 text-slate-400 hover:bg-white/5 cursor-pointer"
                   >
-                    Semua OFF
+                    {t('Semua OFF', 'Hide all')}
                   </button>
                 </div>
               </div>
@@ -624,24 +650,24 @@ export function EditorPage() {
               className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white hover:bg-white/10 cursor-pointer"
             >
               <Download className="h-3.5 w-3.5" />
-              Unduh settings.json
+              {t('Unduh settings.json', 'Download settings.json')}
             </button>
           </div>
 
           {/* Quick Bio & Novel Access */}
           <div className="grid gap-5 lg:grid-cols-2">
-            <div className="rounded-2xl border border-white/[0.08] bg-[#111318] p-5">
+            <div className="rounded-2xl border border-white/[0.08] bg-panel p-5">
               <h2 className="font-display text-base font-semibold text-white">
-                Edit Cepat Perkenalan (Bio)
+                {t('Edit Cepat Perkenalan (Bio)', 'Edit introduction')}
               </h2>
               <p className="mt-0.5 text-xs text-slate-400">
-                Pisahkan paragraf dengan satu baris kosong.
+                {t('Pisahkan paragraf dengan satu baris kosong.', 'Separate paragraphs with a blank line.')}
               </p>
               <textarea
                 value={quickBio}
                 onChange={(e) => setQuickBio(e.target.value)}
                 rows={4}
-                className="mt-3 w-full rounded-xl border border-white/10 bg-[#0A0B0E] p-3 text-sm text-slate-200 focus:border-amber-400 focus:outline-none"
+                className="mt-3 w-full rounded-xl border border-white/10 bg-page p-3 text-sm text-slate-200 focus:border-amber-400 focus:outline-none"
               />
               <button
                 type="button"
@@ -649,13 +675,13 @@ export function EditorPage() {
                 className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-slate-200 cursor-pointer"
               >
                 <Save className="h-3.5 w-3.5" />
-                Simpan Bio ke Preview
+                {t('Simpan Bio ke Preview', 'Preview introduction')}
               </button>
             </div>
 
-            <div className="rounded-2xl border border-white/[0.08] bg-[#111318] p-5">
+            <div className="rounded-2xl border border-white/[0.08] bg-panel p-5">
               <h2 className="font-display text-base font-semibold text-white">
-                Akses Baca Novel
+                {t('Akses Baca Novel', 'Novel access')}
               </h2>
               <p className="mt-0.5 text-xs text-slate-400">
                 Atur apakah daftar chapter ditampilkan atau diganti tombol Minta
@@ -708,7 +734,7 @@ export function EditorPage() {
 
       {/* TAB 3: JSON & GITHUB SYNC */}
       {studioTab === 'json' && (
-        <section className="mt-6 rounded-2xl border border-white/[0.08] bg-[#111318] p-5 sm:p-6">
+        <section className="mt-6 rounded-2xl border border-white/[0.08] bg-panel p-5 sm:p-6">
           <div className="flex flex-wrap gap-1.5 border-b border-white/[0.08] pb-4">
             {SECTION_META.map((sec) => (
               <button
@@ -717,7 +743,7 @@ export function EditorPage() {
                 onClick={() => setActiveKey(sec.key)}
                 className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                   activeKey === sec.key
-                    ? 'bg-white text-slate-950'
+                    ? 'bg-ink text-page'
                     : 'border border-white/[0.08] text-slate-400 hover:text-white'
                 }`}
               >
@@ -770,7 +796,7 @@ export function EditorPage() {
             onChange={(e) => setJsonText(e.target.value)}
             spellCheck={false}
             rows={18}
-            className="mt-4 w-full rounded-xl border border-white/10 bg-[#0A0B0E] p-4 font-mono text-xs leading-relaxed text-slate-200 focus:border-amber-400 focus:outline-none"
+            className="mt-4 w-full rounded-xl border border-white/10 bg-page p-4 font-mono text-xs leading-relaxed text-slate-200 focus:border-amber-400 focus:outline-none"
           />
 
           <div className="mt-6 border-t border-white/[0.08] pt-5">
@@ -786,7 +812,7 @@ export function EditorPage() {
             </button>
 
             {showGithubSync && (
-              <div className="mt-4 rounded-xl border border-white/10 bg-[#0A0B0E] p-5">
+              <div className="mt-4 rounded-xl border border-white/10 bg-page p-5">
                 <p className="text-xs leading-relaxed text-slate-400">
                   Masukkan detail repo dan Fine-Grained Personal Access Token
                   (izin <code>Contents: Read &amp; Write</code>). Token hanya
@@ -799,28 +825,28 @@ export function EditorPage() {
                     placeholder="Username GitHub"
                     value={ghOwner}
                     onChange={(e) => setGhOwner(e.target.value)}
-                    className="rounded-lg border border-white/10 bg-[#111318] px-3 py-2 text-xs text-white focus:border-amber-400 focus:outline-none"
+                    className="rounded-lg border border-white/10 bg-panel px-3 py-2 text-xs text-white focus:border-amber-400 focus:outline-none"
                   />
                   <input
                     type="text"
                     placeholder="Nama Repo"
                     value={ghRepo}
                     onChange={(e) => setGhRepo(e.target.value)}
-                    className="rounded-lg border border-white/10 bg-[#111318] px-3 py-2 text-xs text-white focus:border-amber-400 focus:outline-none"
+                    className="rounded-lg border border-white/10 bg-panel px-3 py-2 text-xs text-white focus:border-amber-400 focus:outline-none"
                   />
                   <input
                     type="text"
                     placeholder="Branch (main)"
                     value={ghBranch}
                     onChange={(e) => setGhBranch(e.target.value)}
-                    className="rounded-lg border border-white/10 bg-[#111318] px-3 py-2 text-xs text-white focus:border-amber-400 focus:outline-none"
+                    className="rounded-lg border border-white/10 bg-panel px-3 py-2 text-xs text-white focus:border-amber-400 focus:outline-none"
                   />
                   <input
                     type="password"
                     placeholder="Fine-Grained PAT"
                     value={ghToken}
                     onChange={(e) => setGhToken(e.target.value)}
-                    className="rounded-lg border border-white/10 bg-[#111318] px-3 py-2 text-xs text-white focus:border-amber-400 focus:outline-none"
+                    className="rounded-lg border border-white/10 bg-panel px-3 py-2 text-xs text-white focus:border-amber-400 focus:outline-none"
                   />
                 </div>
 

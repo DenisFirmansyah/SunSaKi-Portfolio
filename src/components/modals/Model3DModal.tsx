@@ -1,3 +1,4 @@
+import { usePreferences } from '../../context/Preferences';
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -28,6 +29,7 @@ interface Model3DModalProps {
 type LightPreset = 'studio' | 'warm' | 'dramatic';
 
 export function Model3DModal({ model, onClose }: Model3DModalProps) {
+  const { t } = usePreferences();
   const containerRef = useRef<HTMLDivElement | null>(null);
   const controlsRef = useRef<OrbitControls | null>(null);
   const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
@@ -322,7 +324,7 @@ export function Model3DModal({ model, onClose }: Model3DModalProps) {
       onClick={onClose}
     >
       <div
-        className="animate-modal-in relative flex max-h-[94vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0E1015] shadow-2xl"
+        className="animate-modal-in relative flex max-h-[94vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-inset shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top bar */}
@@ -336,7 +338,7 @@ export function Model3DModal({ model, onClose }: Model3DModalProps) {
                 {model.name}
               </h3>
               <p className="text-xs text-slate-400">
-                Inspektor 3D Interaktif • Rotasi, Zoom, &amp; Geser
+                {t('Inspektor 3D Interaktif • Rotasi, Zoom, & Geser', '3D viewer • Rotate, zoom and pan')}
               </p>
             </div>
           </div>
@@ -344,7 +346,7 @@ export function Model3DModal({ model, onClose }: Model3DModalProps) {
           <button
             type="button"
             onClick={onClose}
-            aria-label="Tutup modal 3D"
+            aria-label={t('Tutup modal 3D', 'Close 3D viewer')}
             className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 transition-colors hover:bg-white/15 hover:text-white cursor-pointer"
           >
             <X className="h-5 w-5" />
@@ -354,33 +356,33 @@ export function Model3DModal({ model, onClose }: Model3DModalProps) {
         {/* Content Split */}
         <div className="grid min-h-0 flex-1 overflow-y-auto lg:grid-cols-12">
           {/* 3D Viewport */}
-          <div className="relative flex flex-col border-b border-white/10 bg-[#090D16] lg:col-span-8 lg:border-r lg:border-b-0">
+          <div className="relative flex flex-col border-b border-white/10 bg-inset lg:col-span-8 lg:border-r lg:border-b-0">
             <div className="relative h-[360px] w-full sm:h-[460px] lg:h-[540px]">
               <div ref={containerRef} className="h-full w-full cursor-grab active:cursor-grabbing" />
 
               {loading && (
-                <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#090D16]/90">
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-inset/90">
                   <Loader2 className="h-8 w-8 animate-spin text-cyan-400" />
                   <p className="text-sm font-medium text-slate-300">
-                    Memuat render model 3D...
+                    {t('Memuat render model 3D...', 'Loading 3D model…')}
                   </p>
                 </div>
               )}
 
               {errorMsg && (
-                <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-[#090D16]/95">
+                <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-inset/95">
                   <p className="max-w-md text-sm text-rose-300">{errorMsg}</p>
                 </div>
               )}
 
               {/* Hint badge */}
-              <div className="pointer-events-none absolute top-3 left-3 rounded-lg border border-white/10 bg-[#090B10]/80 px-3 py-1.5 text-[11px] text-slate-300 backdrop-blur-md">
-                Seret Kiri: Rotasi • Scroll/Cubit: Zoom • Seret Kanan / Shift+Seret: Geser
+              <div className="pointer-events-none absolute top-3 left-3 rounded-lg border border-white/10 bg-inset/80 px-3 py-1.5 text-[11px] text-slate-300 backdrop-blur-md">
+                {t('Seret Kiri: Rotasi • Scroll/Cubit: Zoom • Seret Kanan / Shift+Seret: Geser', 'Drag to rotate • Scroll or pinch to zoom • Shift and drag to pan')}
               </div>
             </div>
 
             {/* Viewport Controls */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-[#0B0F19] px-4 py-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-inset px-4 py-2.5">
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
@@ -388,7 +390,7 @@ export function Model3DModal({ model, onClose }: Model3DModalProps) {
                   className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:bg-white/10 cursor-pointer"
                 >
                   <RotateCcw className="h-3.5 w-3.5 text-cyan-400" />
-                  Reset Kamera
+                  {t('Reset Kamera', 'Reset camera')}
                 </button>
                 <button
                   type="button"
@@ -400,7 +402,7 @@ export function Model3DModal({ model, onClose }: Model3DModalProps) {
                   }`}
                 >
                   <RotateCw className="h-3.5 w-3.5" />
-                  Auto-Putar
+                  {t('Auto-Putar', 'Auto-rotate')}
                 </button>
                 <button
                   type="button"
@@ -456,7 +458,7 @@ export function Model3DModal({ model, onClose }: Model3DModalProps) {
             <div className="space-y-5">
               <div>
                 <span className="text-[11px] font-bold tracking-widest text-cyan-400 uppercase">
-                  Detail Model 3D
+                  {t('Detail Model 3D', 'Model details')}
                 </span>
                 <h4 className="font-display mt-1 text-xl font-bold text-white">
                   {model.name}
@@ -464,11 +466,11 @@ export function Model3DModal({ model, onClose }: Model3DModalProps) {
               </div>
 
               <dl className="space-y-4">
-                <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-[#121726] p-3.5">
+                <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-inset p-3.5">
                   <Calendar className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
                   <div>
                     <dt className="text-xs font-medium text-slate-400">
-                      Tanggal Dibuat
+                      {t('Tanggal Dibuat', 'Created')}
                     </dt>
                     <dd className="mt-0.5 text-sm font-semibold text-white">
                       {model.createdAt}
@@ -476,11 +478,11 @@ export function Model3DModal({ model, onClose }: Model3DModalProps) {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-[#121726] p-3.5">
+                <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-inset p-3.5">
                   <UserCheck className="mt-0.5 h-4 w-4 shrink-0 text-cyan-400" />
                   <div>
                     <dt className="text-xs font-medium text-slate-400">
-                      Kontributor / Creator
+                      {t('Kontributor / Creator', 'Contributors')}
                     </dt>
                     <dd className="mt-0.5 text-sm font-semibold text-white">
                       {model.creator}
@@ -488,11 +490,11 @@ export function Model3DModal({ model, onClose }: Model3DModalProps) {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-[#121726] p-3.5">
+                <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-inset p-3.5">
                   <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
                   <div>
                     <dt className="text-xs font-medium text-slate-400">
-                      Hak Kepemilikan
+                      {t('Hak Kepemilikan', 'Ownership')}
                     </dt>
                     <dd className="mt-0.5 text-sm font-semibold text-white">
                       {model.ownership}
@@ -500,17 +502,17 @@ export function Model3DModal({ model, onClose }: Model3DModalProps) {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-[#121726] p-3.5">
+                <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-inset p-3.5">
                   <Wrench className="mt-0.5 h-4 w-4 shrink-0 text-indigo-400" />
                   <div className="min-w-0 flex-1">
                     <dt className="text-xs font-medium text-slate-400">
-                      Software yang Digunakan
+                      {t('Software yang Digunakan', 'Software')}
                     </dt>
                     <dd className="mt-2 flex flex-wrap gap-1.5">
                       {model.software.map((sw) => (
                         <span
                           key={sw}
-                          className="rounded-lg border border-white/10 bg-[#0B0E17] px-2.5 py-1 text-xs font-medium text-slate-200"
+                          className="rounded-lg border border-white/10 bg-inset px-2.5 py-1 text-xs font-medium text-slate-200"
                         >
                           {sw}
                         </span>

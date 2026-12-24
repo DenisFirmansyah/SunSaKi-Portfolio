@@ -1,3 +1,4 @@
+import { usePreferences } from '../context/Preferences';
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
@@ -14,6 +15,7 @@ import { sanitizeRichHtml } from '../utils/richText';
 type ReaderTheme = 'dark' | 'sepia' | 'light';
 
 export function NovelChapterPage() {
+  const { t } = usePreferences();
   const { slug, chapterNumber } = useParams<{
     slug: string;
     chapterNumber: string;
@@ -28,14 +30,14 @@ export function NovelChapterPage() {
     return (
       <main className="mx-auto max-w-3xl px-4 py-20 text-center">
         <h1 className="font-display text-3xl font-bold text-white">
-          Novel Tidak Ditemukan
+          {t('Novel Tidak Ditemukan', 'Novel not found')}
         </h1>
         <Link
           to="/?tab=novel"
           className="mt-6 inline-flex items-center gap-2 rounded-xl bg-amber-400 px-5 py-2.5 text-sm font-bold text-slate-950"
         >
           <ArrowLeft className="h-4 w-4" />
-          Kembali ke Library Novel
+          {t('Kembali ke Library Novel', 'Back to novels')}
         </Link>
       </main>
     );
@@ -45,23 +47,22 @@ export function NovelChapterPage() {
   if (!novel.isReadable) {
     return (
       <main className="mx-auto max-w-2xl px-4 py-20 text-center">
-        <div className="rounded-3xl border border-amber-400/30 bg-[#111520] p-8">
+        <div className="rounded-3xl border border-amber-400/30 bg-panel p-8">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-300">
             <Lock className="h-6 w-6" />
           </div>
           <h1 className="font-display mt-4 text-2xl font-bold text-white">
-            Novel Ini Memerlukan Akses Baca
+            {t('Novel Ini Memerlukan Akses Baca', 'Reading access required')}
           </h1>
           <p className="mt-2 text-sm text-slate-300">
-            Chapter untuk <strong>{novel.title}</strong> tidak tersedia untuk
-            pembacaan publik.
+            {t('Chapter tidak tersedia untuk pembacaan publik.', 'These chapters are unavailable for public reading.')}
           </p>
           <Link
             to={`/novel/${novel.slug}`}
             className="mt-6 inline-flex items-center gap-2 rounded-xl bg-amber-400 px-5 py-2.5 text-sm font-bold text-slate-950"
           >
             <ArrowLeft className="h-4 w-4" />
-            Kembali ke Detail Novel
+            {t('Kembali ke Detail Novel', 'Back to novel details')}
           </Link>
         </div>
       </main>
@@ -76,14 +77,14 @@ export function NovelChapterPage() {
     return (
       <main className="mx-auto max-w-3xl px-4 py-20 text-center">
         <h1 className="font-display text-3xl font-bold text-white">
-          Chapter Tidak Ditemukan
+          {t('Chapter Tidak Ditemukan', 'Chapter not found')}
         </h1>
         <Link
           to={`/novel/${novel.slug}`}
           className="mt-6 inline-flex items-center gap-2 rounded-xl bg-amber-400 px-5 py-2.5 text-sm font-bold text-slate-950"
         >
           <ArrowLeft className="h-4 w-4" />
-          Kembali ke Daftar Chapter
+          {t('Kembali ke Daftar Chapter', 'Back to chapters')}
         </Link>
       </main>
     );
@@ -106,7 +107,7 @@ export function NovelChapterPage() {
   return (
     <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
       {/* Top reader toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#111520] px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-panel px-4 py-3">
         <Link
           to={`/novel/${novel.slug}`}
           className="inline-flex items-center gap-2 text-xs font-semibold text-slate-300 hover:text-amber-300"
@@ -116,11 +117,11 @@ export function NovelChapterPage() {
         </Link>
 
         <div className="flex flex-wrap items-center gap-3">
-          <div className="flex items-center gap-1 rounded-lg border border-white/10 bg-[#090B10] px-2 py-1">
+          <div className="flex items-center gap-1 rounded-lg border border-white/10 bg-inset px-2 py-1">
             <button
               type="button"
               onClick={() => setFontSize((s) => Math.max(14, s - 1))}
-              aria-label="Perkecil teks"
+              aria-label={t('Perkecil teks', 'Decrease text size')}
               className="p-1 text-slate-300 hover:text-white cursor-pointer"
             >
               <Minus className="h-3.5 w-3.5" />
@@ -131,19 +132,19 @@ export function NovelChapterPage() {
             <button
               type="button"
               onClick={() => setFontSize((s) => Math.min(24, s + 1))}
-              aria-label="Perbesar teks"
+              aria-label={t('Perbesar teks', 'Increase text size')}
               className="p-1 text-slate-300 hover:text-white cursor-pointer"
             >
               <Plus className="h-3.5 w-3.5" />
             </button>
           </div>
 
-          <div className="flex items-center gap-1 rounded-lg border border-white/10 bg-[#090B10] p-1">
+          <div className="flex items-center gap-1 rounded-lg border border-white/10 bg-inset p-1">
             {(
               [
-                ['dark', 'Gelap'],
+                ['dark', t('Gelap','Dark')],
                 ['sepia', 'Sepia'],
-                ['light', 'Terang'],
+                ['light', t('Terang','Light')],
               ] as [ReaderTheme, string][]
             ).map(([key, label]) => (
               <button
@@ -204,7 +205,7 @@ export function NovelChapterPage() {
         {prevChapter ? (
           <Link
             to={`/novel/${novel.slug}/chapter/${prevChapter.number}`}
-            className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-[#111520] px-4 py-2.5 text-sm font-semibold text-slate-200 hover:border-amber-400/50 hover:text-amber-300"
+            className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-panel px-4 py-2.5 text-sm font-semibold text-slate-200 hover:border-amber-400/50 hover:text-amber-300"
           >
             <ChevronLeft className="h-4 w-4" />
             Ch. {prevChapter.number}: {prevChapter.title}
@@ -224,9 +225,9 @@ export function NovelChapterPage() {
         ) : (
           <Link
             to={`/novel/${novel.slug}`}
-            className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-[#111520] px-4 py-2.5 text-sm font-semibold text-slate-200 hover:border-violet-400/50"
+            className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-panel px-4 py-2.5 text-sm font-semibold text-slate-200 hover:border-violet-400/50"
           >
-            Kembali ke Daftar Chapter
+            {t('Kembali ke Daftar Chapter', 'Back to chapters')}
           </Link>
         )}
       </nav>

@@ -1,0 +1,529 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 2550" overflow="hidden" font-family="Arial, sans-serif">
+<title>Denis Firmansyah — SunSaKi</title>
+<rect x="0" y="0" width="1040" height="2550" rx="14" fill="#05132c" stroke="none"/>
+<defs>
+  <linearGradient id="sky" x2="1" y2=".45"><stop stop-color="#091839"/><stop offset=".6" stop-color="#0b3384"/><stop offset="1" stop-color="#391c86"/></linearGradient>
+  <linearGradient id="neon"><stop stop-color="#38ffe5"/><stop offset=".46" stop-color="#39b5ff"/><stop offset="1" stop-color="#ff75e9"/></linearGradient>
+  <radialGradient id="planet" cx=".25" cy=".18" r=".85"><stop stop-color="#76fbff"/><stop offset=".34" stop-color="#298bff"/><stop offset=".7" stop-color="#4432c4"/><stop offset=".94" stop-color="#1c1662"/><stop offset="1" stop-color="#db7bff"/></radialGradient>
+  <filter id="blur"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<style>
+@media(prefers-reduced-motion:no-preference){
+  .orbit { animation: orbit 12s linear infinite }
+  .star { animation: pulse 2.6s ease-in-out alternate infinite }
+}
+@keyframes orbit { to { stroke-dashoffset: -900 } }
+@keyframes pulse { to { opacity:.2 } }
+</style>
+<rect x="0" y="0" width="1040" height="316" rx="14" fill="url(#sky)" stroke="none"/>
+
+<circle class="star" cx="0" cy="0" r="1.6" fill="#b4edff" opacity=".68"/><circle class="" cx="197" cy="17" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="394" cy="68" r="0.8" fill="#b4edff" opacity=".68"/><circle class="star" cx="591" cy="153" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="788" cy="272" r="1.6" fill="#b4edff" opacity=".68"/><circle class="" cx="985" cy="130" r="0.8" fill="#b4edff" opacity=".68"/><circle class="star" cx="142" cy="22" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="339" cy="243" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="536" cy="203" r="1.6" fill="#b4edff" opacity=".68"/><circle class="star" cx="733" cy="197" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="930" cy="225" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="87" cy="287" r="0.8" fill="#b4edff" opacity=".68"/><circle class="star" cx="284" cy="88" r="1.6" fill="#b4edff" opacity=".68"/><circle class="" cx="481" cy="218" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="678" cy="87" r="0.8" fill="#b4edff" opacity=".68"/><circle class="star" cx="875" cy="285" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="32" cy="222" r="1.6" fill="#b4edff" opacity=".68"/><circle class="" cx="229" cy="193" r="0.8" fill="#b4edff" opacity=".68"/><circle class="star" cx="426" cy="198" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="623" cy="237" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="820" cy="15" r="1.6" fill="#b4edff" opacity=".68"/><circle class="star" cx="1017" cy="122" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="174" cy="263" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="371" cy="143" r="0.8" fill="#b4edff" opacity=".68"/><circle class="star" cx="568" cy="57" r="1.6" fill="#b4edff" opacity=".68"/><circle class="" cx="765" cy="5" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="962" cy="282" r="0.8" fill="#b4edff" opacity=".68"/><circle class="star" cx="119" cy="3" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="316" cy="53" r="1.6" fill="#b4edff" opacity=".68"/><circle class="" cx="513" cy="137" r="0.8" fill="#b4edff" opacity=".68"/><circle class="star" cx="710" cy="255" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="907" cy="112" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="64" cy="3" r="1.6" fill="#b4edff" opacity=".68"/><circle class="star" cx="261" cy="223" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="458" cy="182" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="655" cy="175" r="0.8" fill="#b4edff" opacity=".68"/><circle class="star" cx="852" cy="202" r="1.6" fill="#b4edff" opacity=".68"/><circle class="" cx="9" cy="263" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="206" cy="63" r="0.8" fill="#b4edff" opacity=".68"/><circle class="star" cx="403" cy="192" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="600" cy="60" r="1.6" fill="#b4edff" opacity=".68"/><circle class="" cx="797" cy="257" r="0.8" fill="#b4edff" opacity=".68"/><circle class="star" cx="994" cy="193" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="151" cy="163" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="348" cy="167" r="1.6" fill="#b4edff" opacity=".68"/><circle class="star" cx="545" cy="205" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="742" cy="277" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="939" cy="88" r="0.8" fill="#b4edff" opacity=".68"/><circle class="star" cx="96" cy="228" r="1.6" fill="#b4edff" opacity=".68"/><circle class="" cx="293" cy="107" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="490" cy="20" r="0.8" fill="#b4edff" opacity=".68"/><circle class="star" cx="687" cy="262" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="884" cy="243" r="1.6" fill="#b4edff" opacity=".68"/><circle class="" cx="41" cy="258" r="0.8" fill="#b4edff" opacity=".68"/><circle class="star" cx="238" cy="12" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="435" cy="95" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="632" cy="212" r="1.6" fill="#b4edff" opacity=".68"/><circle class="star" cx="829" cy="68" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="1026" cy="253" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="183" cy="177" r="0.8" fill="#b4edff" opacity=".68"/><circle class="star" cx="380" cy="135" r="1.6" fill="#b4edff" opacity=".68"/><circle class="" cx="577" cy="127" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="774" cy="153" r="0.8" fill="#b4edff" opacity=".68"/><circle class="star" cx="971" cy="213" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="128" cy="12" r="1.6" fill="#b4edff" opacity=".68"/><circle class="" cx="325" cy="140" r="0.8" fill="#b4edff" opacity=".68"/><circle class="star" cx="522" cy="7" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="719" cy="203" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="916" cy="138" r="1.6" fill="#b4edff" opacity=".68"/><circle class="star" cx="73" cy="107" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="270" cy="110" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="467" cy="147" r="0.8" fill="#b4edff" opacity=".68"/><circle class="star" cx="664" cy="218" r="1.6" fill="#b4edff" opacity=".68"/><circle class="" cx="861" cy="28" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="18" cy="167" r="0.8" fill="#b4edff" opacity=".68"/><circle class="star" cx="215" cy="45" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="412" cy="252" r="1.6" fill="#b4edff" opacity=".68"/><circle class="" cx="609" cy="198" r="0.8" fill="#b4edff" opacity=".68"/><circle class="star" cx="806" cy="178" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="1003" cy="192" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="160" cy="240" r="1.6" fill="#b4edff" opacity=".68"/><circle class="star" cx="357" cy="27" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="554" cy="143" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="751" cy="293" r="0.8" fill="#b4edff" opacity=".68"/><circle class="star" cx="948" cy="182" r="1.6" fill="#b4edff" opacity=".68"/><circle class="" cx="105" cy="105" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="302" cy="62" r="0.8" fill="#b4edff" opacity=".68"/><circle class="star" cx="499" cy="53" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="696" cy="78" r="1.6" fill="#b4edff" opacity=".68"/><circle class="" cx="893" cy="137" r="0.8" fill="#b4edff" opacity=".68"/><circle class="star" cx="50" cy="230" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="247" cy="62" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="444" cy="223" r="1.6" fill="#b4edff" opacity=".68"/><circle class="star" cx="641" cy="123" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="838" cy="57" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="1035" cy="25" r="0.8" fill="#b4edff" opacity=".68"/><circle class="star" cx="192" cy="27" r="1.6" fill="#b4edff" opacity=".68"/><circle class="" cx="389" cy="63" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="586" cy="133" r="0.8" fill="#b4edff" opacity=".68"/><circle class="star" cx="783" cy="237" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="980" cy="80" r="1.6" fill="#b4edff" opacity=".68"/><circle class="" cx="137" cy="252" r="0.8" fill="#b4edff" opacity=".68"/><circle class="star" cx="334" cy="163" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="531" cy="108" r="0.8" fill="#b4edff" opacity=".68"/><circle class="" cx="728" cy="87" r="1.6" fill="#b4edff" opacity=".68"/>
+<g transform="translate(799 147) rotate(-21)">
+  <circle r="116" fill="#556bff" filter="url(#blur)"/>
+  <ellipse rx="205" ry="53" stroke="url(#neon)" stroke-width="8" fill="none"/>
+  <circle r="106" fill="url(#planet)"/>
+  <path d="M-205 0 A205 53 0 0 0 205 0" fill="none" stroke="url(#neon)" stroke-width="8"/>
+  <ellipse class="orbit" rx="221" ry="68" stroke="#c3faff" stroke-width="2" stroke-dasharray="60 10 4 16" fill="none"/>
+  <circle cx="-162" cy="-75" r="14" fill="url(#planet)"/>
+  <circle cx="154" cy="95" r="7" fill="#ff92da"/>
+</g>
+<path d="M-40 265 Q195 208 463 269 T1100 251" fill="none" stroke="url(#neon)" opacity=".54"/><path d="M-40 269 Q195 214 463 273 T1100 256" fill="none" stroke="url(#neon)" opacity=".54"/><path d="M-40 273 Q195 220 463 277 T1100 261" fill="none" stroke="url(#neon)" opacity=".54"/><path d="M-40 277 Q195 226 463 281 T1100 266" fill="none" stroke="url(#neon)" opacity=".54"/><path d="M-40 281 Q195 232 463 285 T1100 271" fill="none" stroke="url(#neon)" opacity=".54"/><path d="M-40 285 Q195 238 463 289 T1100 276" fill="none" stroke="url(#neon)" opacity=".54"/><path d="M-40 289 Q195 244 463 293 T1100 281" fill="none" stroke="url(#neon)" opacity=".54"/><path d="M-40 293 Q195 250 463 297 T1100 286" fill="none" stroke="url(#neon)" opacity=".54"/><path d="M-40 297 Q195 256 463 301 T1100 291" fill="none" stroke="url(#neon)" opacity=".54"/><path d="M-40 301 Q195 262 463 305 T1100 296" fill="none" stroke="url(#neon)" opacity=".54"/><path d="M-40 305 Q195 268 463 309 T1100 301" fill="none" stroke="url(#neon)" opacity=".54"/><path d="M-40 309 Q195 274 463 313 T1100 306" fill="none" stroke="url(#neon)" opacity=".54"/><path d="M-40 313 Q195 280 463 317 T1100 311" fill="none" stroke="url(#neon)" opacity=".54"/><path d="M-40 317 Q195 286 463 321 T1100 316" fill="none" stroke="url(#neon)" opacity=".54"/><path d="M-40 321 Q195 292 463 325 T1100 321" fill="none" stroke="url(#neon)" opacity=".54"/><path d="M-40 325 Q195 298 463 329 T1100 326" fill="none" stroke="url(#neon)" opacity=".54"/><path d="M-40 329 Q195 304 463 333 T1100 331" fill="none" stroke="url(#neon)" opacity=".54"/><path d="M-40 333 Q195 310 463 337 T1100 336" fill="none" stroke="url(#neon)" opacity=".54"/>
+<text x="47" y="58" fill="#59eaff" font-size="18" font-weight="700" letter-spacing="3">PORTOFOLIO   /   DENIS FIRMANSYAH</text>
+
+<text x="42" y="161" fill="#ffffff" font-size="105" font-weight="800" letter-spacing="-5">SunSaKi</text>
+
+<text x="49" y="209" fill="#f1fbff" font-size="24" font-weight="600" >Web Developer   /   3D &amp; 2D Artist</text>
+
+<text x="49" y="242" fill="#f1fbff" font-size="24" font-weight="600" >Game Developer   /   Novelis</text>
+
+<rect x="26" y="338" width="187.6" height="92" rx="14" fill="#0a2146" stroke="#204574"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#59eaff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-globe" x="42" y="353"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg><text x="85" y="379" fill="#59eaff" font-size="32" font-weight="800" >03</text>
+<text x="43" y="411" fill="#f1fbff" font-size="18" font-weight="600" >Website</text>
+<rect x="223.6" y="338" width="187.6" height="92" rx="14" fill="#0a2146" stroke="#204574"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ff8fd9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-palette" x="239.6" y="353"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path></svg><text x="282.6" y="379" fill="#ff8fd9" font-size="32" font-weight="800" >04</text>
+<text x="240.6" y="411" fill="#f1fbff" font-size="18" font-weight="600" >Ilustrasi 2D</text>
+<rect x="421.2" y="338" width="187.6" height="92" rx="14" fill="#0a2146" stroke="#204574"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#47f5cb" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-gamepad2" x="437.2" y="353"><line x1="6" x2="10" y1="11" y2="11"></line><line x1="8" x2="8" y1="9" y2="13"></line><line x1="15" x2="15.01" y1="12" y2="12"></line><line x1="18" x2="18.01" y1="10" y2="10"></line><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"></path></svg><text x="480.2" y="379" fill="#47f5cb" font-size="32" font-weight="800" >03</text>
+<text x="438.2" y="411" fill="#f1fbff" font-size="18" font-weight="600" >Game</text>
+<rect x="618.8" y="338" width="187.6" height="92" rx="14" fill="#0a2146" stroke="#204574"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ffd274" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open" x="634.8" y="353"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg><text x="677.8" y="379" fill="#ffd274" font-size="32" font-weight="800" >03</text>
+<text x="635.8" y="411" fill="#f1fbff" font-size="18" font-weight="600" >Novel</text>
+<rect x="816.4" y="338" width="187.6" height="92" rx="14" fill="#0a2146" stroke="#204574"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#b2a0ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trophy" x="832.4" y="353"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg><text x="875.4" y="379" fill="#b2a0ff" font-size="32" font-weight="800" >06</text>
+<text x="833.4" y="411" fill="#f1fbff" font-size="18" font-weight="600" >Pencapaian</text>
+<text x="32" y="483" fill="#ddf7ff" font-size="29" font-weight="800" letter-spacing="2">KEAHLIAN</text>
+<rect x="326" y="471" width="680" height="2" rx="14" fill="url(#neon)" stroke="none"/>
+<rect x="32" y="509" width="317" height="118" rx="14" fill="#0b2041" stroke="#1b4269"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#59eaff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-globe" x="48" y="524"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg><text x="85" y="545" fill="#59eaff" font-size="22" font-weight="700" >Website</text>
+<text x="49" y="579" fill="#c4dcfa" font-size="17" font-weight="400" >HTML5 &amp; CSS3</text>
+<text x="49" y="605" fill="#c4dcfa" font-size="17" font-weight="400" >JavaScript / TypeScript</text>
+<rect x="360" y="509" width="317" height="118" rx="14" fill="#0b2041" stroke="#1b4269"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b2a0ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-box" x="376" y="524"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg><text x="413" y="545" fill="#b2a0ff" font-size="22" font-weight="700" >Model 3D</text>
+<text x="377" y="579" fill="#c4dcfa" font-size="17" font-weight="400" >Blender 3D</text>
+<text x="377" y="605" fill="#c4dcfa" font-size="17" font-weight="400" >Hard-Surface Modeling</text>
+<rect x="688" y="509" width="317" height="118" rx="14" fill="#0b2041" stroke="#1b4269"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ff8fd9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-palette" x="704" y="524"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path></svg><text x="741" y="545" fill="#ff8fd9" font-size="22" font-weight="700" >Ilustrasi 2D</text>
+<text x="705" y="579" fill="#c4dcfa" font-size="17" font-weight="400" >Digital Illustration</text>
+<text x="705" y="605" fill="#c4dcfa" font-size="17" font-weight="400" >Character &amp; Prop Design</text>
+<rect x="32" y="638" width="317" height="118" rx="14" fill="#0b2041" stroke="#1b4269"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#47f5cb" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-gamepad2" x="48" y="653"><line x1="6" x2="10" y1="11" y2="11"></line><line x1="8" x2="8" y1="9" y2="13"></line><line x1="15" x2="15.01" y1="12" y2="12"></line><line x1="18" x2="18.01" y1="10" y2="10"></line><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"></path></svg><text x="85" y="674" fill="#47f5cb" font-size="22" font-weight="700" >Game</text>
+<text x="49" y="708" fill="#c4dcfa" font-size="17" font-weight="400" >Game Design &amp; Prototyping</text>
+<text x="49" y="734" fill="#c4dcfa" font-size="17" font-weight="400" >HTML5 Canvas / WebGL</text>
+<rect x="360" y="638" width="317" height="118" rx="14" fill="#0b2041" stroke="#1b4269"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffd274" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open" x="376" y="653"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg><text x="413" y="674" fill="#ffd274" font-size="22" font-weight="700" >Novel</text>
+<text x="377" y="708" fill="#c4dcfa" font-size="17" font-weight="400" >Worldbuilding</text>
+<text x="377" y="734" fill="#c4dcfa" font-size="17" font-weight="400" >Plot &amp; Chapter Structuring</text>
+<rect x="688" y="638" width="317" height="118" rx="14" fill="#0b2041" stroke="#1b4269"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#78afff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text" x="704" y="653"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg><text x="741" y="674" fill="#78afff" font-size="22" font-weight="700" >Administrasi</text>
+<text x="705" y="708" fill="#c4dcfa" font-size="17" font-weight="400" >Microsoft Word</text>
+<text x="705" y="734" fill="#c4dcfa" font-size="17" font-weight="400" >Microsoft Excel</text>
+<text x="32" y="814" fill="#ddf7ff" font-size="29" font-weight="800" letter-spacing="2">KOLEKSI KARYA</text>
+<rect x="326" y="802" width="680" height="2" rx="14" fill="url(#neon)" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#59eaff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-globe" x="32" y="840"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg><text x="72" y="861" fill="#59eaff" font-size="22" font-weight="600" >Website</text>
+<rect x="32" y="882" width="316" height="219" rx="14" fill="#0d244b" stroke="#21558a"/>
+<clipPath id="art882_0"><rect x="32" y="882" width="316" height="169" rx="14" fill="white" stroke="none"/>
+</clipPath><g clip-path="url(#art882_0)"><svg x="32" y="882" width="316" height="169" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="art882_0-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+    <linearGradient id="art882_0-acc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#art882_0-bg)"/>
+  <circle cx="690" cy="80" r="140" fill="#38BDF8" opacity="0.08"/>
+  <circle cx="120" cy="430" r="160" fill="#818CF8" opacity="0.1"/>
+  <!-- Browser window -->
+  <rect x="64" y="54" width="672" height="392" rx="16" fill="#0B1120" stroke="#334155" stroke-width="2"/>
+  <rect x="64" y="54" width="672" height="40" rx="16" fill="#1E293B"/>
+  <rect x="64" y="78" width="672" height="16" fill="#1E293B"/>
+  <circle cx="94" cy="74" r="6" fill="#F43F5E"/>
+  <circle cx="116" cy="74" r="6" fill="#F59E0B"/>
+  <circle cx="138" cy="74" r="6" fill="#10B981"/>
+  <rect x="220" y="65" width="360" height="18" rx="9" fill="#0F172A"/>
+  <!-- Sidebar -->
+  <rect x="82" y="114" width="136" height="312" rx="10" fill="#111827"/>
+  <rect x="98" y="134" width="90" height="14" rx="4" fill="url(#art882_0-acc)"/>
+  <rect x="98" y="172" width="104" height="10" rx="4" fill="#334155"/>
+  <rect x="98" y="198" width="84" height="10" rx="4" fill="#1E293B"/>
+  <rect x="98" y="224" width="96" height="10" rx="4" fill="#1E293B"/>
+  <rect x="98" y="250" width="76" height="10" rx="4" fill="#1E293B"/>
+  <!-- Cards -->
+  <rect x="236" y="114" width="150" height="82" rx="10" fill="#162033" stroke="#1E293B"/>
+  <text x="252" y="142" fill="#94A3B8" font-family="sans-serif" font-size="12">IPK Semester</text>
+  <text x="252" y="176" fill="#38BDF8" font-family="sans-serif" font-weight="700" font-size="28">3.89</text>
+  <rect x="402" y="114" width="150" height="82" rx="10" fill="#162033" stroke="#1E293B"/>
+  <text x="418" y="142" fill="#94A3B8" font-family="sans-serif" font-size="12">SKS Ditempuh</text>
+  <text x="418" y="176" fill="#818CF8" font-family="sans-serif" font-weight="700" font-size="28">118</text>
+  <rect x="568" y="114" width="150" height="82" rx="10" fill="#162033" stroke="#1E293B"/>
+  <text x="584" y="142" fill="#94A3B8" font-family="sans-serif" font-size="12">Mata Kuliah</text>
+  <text x="584" y="176" fill="#F59E0B" font-family="sans-serif" font-weight="700" font-size="28">8 Aktif</text>
+  <!-- Chart & Table -->
+  <rect x="236" y="214" width="482" height="212" rx="10" fill="#111827" stroke="#1E293B"/>
+  <path d="M262 380 L330 340 L405 352 L485 288 L565 305 L680 245" fill="none" stroke="url(#art882_0-acc)" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="485" cy="288" r="6" fill="#38BDF8"/>
+  <circle cx="680" cy="245" r="6" fill="#818CF8"/>
+  <text x="260" y="244" fill="#E2E8F0" font-family="sans-serif" font-weight="600" font-size="14">Portal Akademik &amp; Jadwal Kuliah</text>
+</svg>
+</g><text x="190" y="1082" fill="#f1f7ff" font-size="17" font-weight="600" text-anchor="middle">SiakadLite</text>
+<rect x="362" y="882" width="316" height="219" rx="14" fill="#0d244b" stroke="#21558a"/>
+<clipPath id="art882_1"><rect x="362" y="882" width="316" height="169" rx="14" fill="white" stroke="none"/>
+</clipPath><g clip-path="url(#art882_1)"><svg x="362" y="882" width="316" height="169" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="art882_1-bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#18120B"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="art882_1-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#art882_1-bg2)"/>
+  <rect x="64" y="54" width="672" height="392" rx="16" fill="#0D1117" stroke="#334155" stroke-width="2"/>
+  <rect x="64" y="54" width="672" height="44" rx="16" fill="#161B22"/>
+  <rect x="64" y="82" width="672" height="16" fill="#161B22"/>
+  <text x="96" y="82" fill="#F59E0B" font-family="sans-serif" font-weight="700" font-size="15">LokaKarya UMKM</text>
+  <rect x="570" y="66" width="136" height="24" rx="12" fill="url(#art882_1-gold)"/>
+  <text x="638" y="82" text-anchor="middle" fill="#090B10" font-family="sans-serif" font-weight="700" font-size="11">Order WhatsApp</text>
+  <!-- Hero inside page -->
+  <rect x="92" y="118" width="616" height="114" rx="12" fill="#1B2230"/>
+  <text x="118" y="156" fill="#F8FAFC" font-family="sans-serif" font-weight="700" font-size="22">Katalog Produk Lokal Terkurasi</text>
+  <text x="118" y="182" fill="#94A3B8" font-family="sans-serif" font-size="13">Kerajinan tangan, kopi nusantara, &amp; fesyen etnik</text>
+  <rect x="118" y="196" width="110" height="22" rx="6" fill="#F59E0B"/>
+  <!-- 3 product cards -->
+  <rect x="92" y="250" width="192" height="172" rx="10" fill="#141A24" stroke="#263042"/>
+  <rect x="106" y="264" width="164" height="92" rx="8" fill="#273248"/>
+  <circle cx="188" cy="310" r="28" fill="url(#art882_1-gold)" opacity="0.85"/>
+  <rect x="106" y="370" width="120" height="10" rx="4" fill="#E2E8F0"/>
+  <rect x="106" y="390" width="70" height="12" rx="4" fill="#F59E0B"/>
+
+  <rect x="304" y="250" width="192" height="172" rx="10" fill="#141A24" stroke="#263042"/>
+  <rect x="318" y="264" width="164" height="92" rx="8" fill="#273248"/>
+  <rect x="372" y="282" width="56" height="56" rx="12" fill="#38BDF8" opacity="0.8"/>
+  <rect x="318" y="370" width="130" height="10" rx="4" fill="#E2E8F0"/>
+  <rect x="318" y="390" width="76" height="12" rx="4" fill="#F59E0B"/>
+
+  <rect x="516" y="250" width="192" height="172" rx="10" fill="#141A24" stroke="#263042"/>
+  <rect x="530" y="264" width="164" height="92" rx="8" fill="#273248"/>
+  <polygon points="612,276 644,336 580,336" fill="#10B981" opacity="0.8"/>
+  <rect x="530" y="370" width="110" height="10" rx="4" fill="#E2E8F0"/>
+  <rect x="530" y="390" width="68" height="12" rx="4" fill="#F59E0B"/>
+</svg>
+</g><text x="520" y="1082" fill="#f1f7ff" font-size="17" font-weight="600" text-anchor="middle">LokaKarya</text>
+<rect x="692" y="882" width="316" height="219" rx="14" fill="#0d244b" stroke="#21558a"/>
+<clipPath id="art882_2"><rect x="692" y="882" width="316" height="169" rx="14" fill="white" stroke="none"/>
+</clipPath><g clip-path="url(#art882_2)"><svg x="692" y="882" width="316" height="169" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="art882_2-bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#071A17"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#art882_2-bg3)"/>
+  <rect x="64" y="54" width="672" height="392" rx="16" fill="#0B131E" stroke="#1E3A3A" stroke-width="2"/>
+  <rect x="92" y="82" width="616" height="52" rx="10" fill="#11222C"/>
+  <text x="116" y="114" fill="#34D399" font-family="sans-serif" font-weight="700" font-size="18">DocuFlow Automator</text>
+  <text x="510" y="113" fill="#94A3B8" font-family="sans-serif" font-size="12">Excel • Word • Rekap Surat</text>
+  <!-- Spreadsheet grid -->
+  <rect x="92" y="152" width="380" height="264" rx="10" fill="#0F172A" stroke="#1E293B"/>
+  <rect x="92" y="152" width="380" height="34" rx="10" fill="#10B981" opacity="0.2"/>
+  <line x1="190" y1="152" x2="190" y2="416" stroke="#1E293B"/>
+  <line x1="330" y1="152" x2="330" y2="416" stroke="#1E293B"/>
+  <line x1="92" y1="224" x2="472" y2="224" stroke="#1E293B"/>
+  <line x1="92" y1="264" x2="472" y2="264" stroke="#1E293B"/>
+  <line x1="92" y1="304" x2="472" y2="304" stroke="#1E293B"/>
+  <line x1="92" y1="344" x2="472" y2="344" stroke="#1E293B"/>
+  <text x="110" y="174" fill="#34D399" font-family="sans-serif" font-weight="700" font-size="12">KODE</text>
+  <text x="208" y="174" fill="#34D399" font-family="sans-serif" font-weight="700" font-size="12">DOKUMEN</text>
+  <text x="348" y="174" fill="#34D399" font-family="sans-serif" font-weight="700" font-size="12">STATUS</text>
+  <rect x="110" y="200" width="60" height="10" rx="3" fill="#475569"/>
+  <rect x="208" y="200" width="96" height="10" rx="3" fill="#CBD5E1"/>
+  <rect x="348" y="196" width="82" height="18" rx="9" fill="#10B981" opacity="0.25"/>
+  <rect x="110" y="240" width="54" height="10" rx="3" fill="#475569"/>
+  <rect x="208" y="240" width="104" height="10" rx="3" fill="#CBD5E1"/>
+  <rect x="348" y="236" width="82" height="18" rx="9" fill="#F59E0B" opacity="0.25"/>
+  <rect x="110" y="280" width="62" height="10" rx="3" fill="#475569"/>
+  <rect x="208" y="280" width="88" height="10" rx="3" fill="#CBD5E1"/>
+  <rect x="348" y="276" width="82" height="18" rx="9" fill="#10B981" opacity="0.25"/>
+  <!-- Export card -->
+  <rect x="492" y="152" width="216" height="264" rx="10" fill="#111C2D" stroke="#1E293B"/>
+  <rect x="524" y="182" width="152" height="110" rx="8" fill="#1E293B"/>
+  <rect x="544" y="202" width="112" height="10" rx="4" fill="#38BDF8"/>
+  <rect x="544" y="222" width="88" height="8" rx="3" fill="#64748B"/>
+  <rect x="544" y="238" width="96" height="8" rx="3" fill="#64748B"/>
+  <rect x="544" y="254" width="70" height="8" rx="3" fill="#64748B"/>
+  <rect x="524" y="324" width="152" height="36" rx="8" fill="#10B981"/>
+  <text x="600" y="347" text-anchor="middle" fill="#06281E" font-family="sans-serif" font-weight="700" font-size="13">Export DOCX &amp; XLSX</text>
+</svg>
+</g><text x="850" y="1082" fill="#f1f7ff" font-size="17" font-weight="600" text-anchor="middle">DocuFlow</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ff8fd9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-palette" x="32" y="1126"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path></svg><text x="72" y="1147" fill="#ff8fd9" font-size="22" font-weight="600" >Ilustrasi 2D</text>
+<rect x="32" y="1168" width="233.5" height="219" rx="14" fill="#0d244b" stroke="#21558a"/>
+<clipPath id="art1168_0"><rect x="32" y="1168" width="233.5" height="169" rx="14" fill="white" stroke="none"/>
+</clipPath><g clip-path="url(#art1168_0)"><svg x="32" y="1168" width="233.5" height="169" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="art1168_0-sky2d" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090D1A"/>
+      <stop offset="60%" stop-color="#1E1B4B"/>
+      <stop offset="100%" stop-color="#311042"/>
+    </linearGradient>
+    <linearGradient id="art1168_0-road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#05070C"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#art1168_0-sky2d)"/>
+  <!-- Moon / Neon orb -->
+  <circle cx="600" cy="240" r="110" fill="#F43F5E" opacity="0.22"/>
+  <circle cx="600" cy="240" r="78" fill="#FB7185" opacity="0.35"/>
+  <!-- City silhouettes -->
+  <rect x="40" y="130" width="210" height="520" fill="#0B1020"/>
+  <rect x="260" y="210" width="160" height="440" fill="#11162B"/>
+  <rect x="780" y="180" width="175" height="470" fill="#11162B"/>
+  <rect x="965" y="110" width="205" height="540" fill="#0B1020"/>
+  <!-- Neon signs -->
+  <rect x="175" y="240" width="54" height="190" rx="6" fill="#090B10" stroke="#22D3EE" stroke-width="4"/>
+  <text x="202" y="300" text-anchor="middle" fill="#22D3EE" font-family="sans-serif" font-weight="700" font-size="24">茶</text>
+  <text x="202" y="340" text-anchor="middle" fill="#22D3EE" font-family="sans-serif" font-weight="700" font-size="24">屋</text>
+  <text x="202" y="380" text-anchor="middle" fill="#F59E0B" font-family="sans-serif" font-weight="700" font-size="24">電</text>
+  <rect x="805" y="280" width="120" height="48" rx="6" fill="#090B10" stroke="#F43F5E" stroke-width="4"/>
+  <text x="865" y="311" text-anchor="middle" fill="#FB7185" font-family="sans-serif" font-weight="700" font-size="20">ARCADE</text>
+  <!-- Alley floor -->
+  <polygon points="420,630 780,630 1200,900 0,900" fill="url(#art1168_0-road)"/>
+  <!-- Wet reflections -->
+  <ellipse cx="320" cy="790" rx="80" ry="18" fill="#22D3EE" opacity="0.25"/>
+  <ellipse cx="830" cy="760" rx="95" ry="20" fill="#F43F5E" opacity="0.25"/>
+  <ellipse cx="600" cy="835" rx="140" ry="22" fill="#F59E0B" opacity="0.2"/>
+  <!-- Silhouette figure -->
+  <circle cx="600" cy="600" r="18" fill="#020617"/>
+  <path d="M582 622 L618 622 L626 706 L574 706 Z" fill="#020617"/>
+  <line x1="590" y1="706" x2="585" y2="755" stroke="#020617" stroke-width="10"/>
+  <line x1="610" y1="706" x2="615" y2="755" stroke="#020617" stroke-width="10"/>
+  <!-- Rain streaks -->
+  <g stroke="#94A3B8" stroke-width="1.5" opacity="0.3">
+    <line x1="150" y1="60" x2="130" y2="140"/>
+    <line x1="390" y1="120" x2="370" y2="210"/>
+    <line x1="710" y1="90" x2="690" y2="180"/>
+    <line x1="940" y1="180" x2="920" y2="270"/>
+    <line x1="510" y1="440" x2="490" y2="530"/>
+  </g>
+</svg>
+</g><text x="148.75" y="1368" fill="#f1f7ff" font-size="17" font-weight="600" text-anchor="middle">Hujan di Lorong Neon</text>
+<rect x="279.5" y="1168" width="233.5" height="219" rx="14" fill="#0d244b" stroke="#21558a"/>
+<clipPath id="art1168_1"><rect x="279.5" y="1168" width="233.5" height="169" rx="14" fill="white" stroke="none"/>
+</clipPath><g clip-path="url(#art1168_1)"><svg x="279.5" y="1168" width="233.5" height="169" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900">
+  <defs>
+    <radialGradient id="art1168_1-spiritBg" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#312E81"/>
+      <stop offset="60%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#090B10"/>
+    </radialGradient>
+    <linearGradient id="art1168_1-cloak" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#art1168_1-spiritBg)"/>
+  <!-- Mystic halo -->
+  <circle cx="600" cy="360" r="240" fill="none" stroke="#F59E0B" stroke-width="3" opacity="0.4" stroke-dasharray="16 12"/>
+  <circle cx="600" cy="360" r="195" fill="none" stroke="#818CF8" stroke-width="2" opacity="0.5"/>
+  <!-- Floating orbs -->
+  <circle cx="340" cy="280" r="22" fill="#38BDF8" opacity="0.7"/>
+  <circle cx="860" cy="260" r="26" fill="#FBBF24" opacity="0.75"/>
+  <circle cx="390" cy="540" r="14" fill="#A5B4FC" opacity="0.6"/>
+  <!-- Character silhouette & stylized portrait -->
+  <path d="M440 840 C445 610, 505 510, 600 510 C695 510, 755 610, 760 840 Z" fill="url(#art1168_1-cloak)"/>
+  <path d="M485 840 C495 660, 535 550, 600 550 C665 550, 705 660, 715 840 Z" fill="#1E293B"/>
+  <!-- Hair back -->
+  <path d="M485 380 C475 260, 530 190, 600 190 C670 190, 725 260, 715 380 L745 505 L665 480 L535 480 L455 505 Z" fill="#0F172A"/>
+  <!-- Face -->
+  <ellipse cx="600" cy="360" rx="82" ry="96" fill="#FDE68A" opacity="0.92"/>
+  <!-- Mask / Crown -->
+  <path d="M510 295 Q600 225 690 295 L660 325 Q600 295 540 325 Z" fill="#F8FAFC" stroke="#F59E0B" stroke-width="4"/>
+  <!-- Eyes -->
+  <ellipse cx="568" cy="366" rx="14" ry="8" fill="#0F172A"/>
+  <ellipse cx="632" cy="366" rx="14" ry="8" fill="#0F172A"/>
+  <circle cx="570" cy="366" r="4" fill="#38BDF8"/>
+  <circle cx="634" cy="366" r="4" fill="#38BDF8"/>
+  <!-- Scarf -->
+  <path d="M518 445 Q600 485 682 445 L710 520 Q600 555 490 520 Z" fill="#DC2626"/>
+</svg>
+</g><text x="396.25" y="1368" fill="#f1f7ff" font-size="17" font-weight="600" text-anchor="middle">Penjaga Gerbang Astral</text>
+<rect x="527" y="1168" width="233.5" height="219" rx="14" fill="#0d244b" stroke="#21558a"/>
+<clipPath id="art1168_2"><rect x="527" y="1168" width="233.5" height="169" rx="14" fill="white" stroke="none"/>
+</clipPath><g clip-path="url(#art1168_2)"><svg x="527" y="1168" width="233.5" height="169" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900">
+  <rect width="1200" height="900" fill="#0D1321"/>
+  <circle cx="960" cy="180" r="240" fill="#818CF8" opacity="0.08"/>
+  <!-- Isometric floor -->
+  <polygon points="600,260 980,455 600,650 220,455" fill="#1E293B" stroke="#334155" stroke-width="4"/>
+  <!-- Left wall -->
+  <polygon points="220,455 600,260 600,80 220,275" fill="#162033" stroke="#334155" stroke-width="3"/>
+  <!-- Right wall -->
+  <polygon points="600,260 980,455 980,275 600,80" fill="#111827" stroke="#334155" stroke-width="3"/>
+  <!-- Window on right wall -->
+  <polygon points="710,255 860,332 860,210 710,133" fill="#0F172A" stroke="#38BDF8" stroke-width="3"/>
+  <circle cx="810" cy="230" r="24" fill="#FDE68A" opacity="0.8"/>
+  <!-- Desk -->
+  <polygon points="440,420 650,312 720,348 510,456" fill="#D97706"/>
+  <polygon points="440,420 510,456 510,515 440,479" fill="#92400E"/>
+  <polygon points="510,456 720,348 720,407 510,515" fill="#78350F"/>
+  <!-- Monitor -->
+  <polygon points="525,380 635,323 635,255 525,312" fill="#0B1120" stroke="#38BDF8" stroke-width="4"/>
+  <!-- Rug -->
+  <polygon points="600,450 780,542 600,634 420,542" fill="#312E81" opacity="0.8" stroke="#818CF8" stroke-width="3"/>
+  <!-- Lamp glow -->
+  <circle cx="485" cy="360" r="46" fill="#F59E0B" opacity="0.22"/>
+  <circle cx="485" cy="360" r="12" fill="#FBBF24"/>
+</svg>
+</g><text x="643.75" y="1368" fill="#f1f7ff" font-size="17" font-weight="600" text-anchor="middle">Sudut Kerja Malam Hari</text>
+<rect x="774.5" y="1168" width="233.5" height="219" rx="14" fill="#0d244b" stroke="#21558a"/>
+<clipPath id="art1168_3"><rect x="774.5" y="1168" width="233.5" height="169" rx="14" fill="white" stroke="none"/>
+</clipPath><g clip-path="url(#art1168_3)"><svg x="774.5" y="1168" width="233.5" height="169" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="art1168_3-emb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="#090B10"/>
+  <circle cx="600" cy="450" r="340" fill="#F59E0B" opacity="0.06"/>
+  <circle cx="600" cy="450" r="290" fill="none" stroke="url(#art1168_3-emb)" stroke-width="5"/>
+  <circle cx="600" cy="450" r="250" fill="none" stroke="#818CF8" stroke-width="2" stroke-dasharray="10 10"/>
+  <!-- 8-point star -->
+  <polygon points="600,130 655,395 920,450 655,505 600,770 545,505 280,450 545,395" fill="url(#art1168_3-emb)" opacity="0.9"/>
+  <polygon points="600,220 635,415 830,450 635,485 600,680 565,485 370,450 565,415" fill="#090B10"/>
+  <circle cx="600" cy="450" r="88" fill="none" stroke="url(#art1168_3-emb)" stroke-width="6"/>
+  <text x="600" y="468" text-anchor="middle" fill="#F8FAFC" font-family="serif" font-weight="700" font-size="68">SSK</text>
+</svg>
+</g><text x="891.25" y="1368" fill="#f1f7ff" font-size="17" font-weight="600" text-anchor="middle">Emblem Bintang SunSaKi</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#47f5cb" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-gamepad2" x="32" y="1412"><line x1="6" x2="10" y1="11" y2="11"></line><line x1="8" x2="8" y1="9" y2="13"></line><line x1="15" x2="15.01" y1="12" y2="12"></line><line x1="18" x2="18.01" y1="10" y2="10"></line><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"></path></svg><text x="72" y="1433" fill="#47f5cb" font-size="22" font-weight="600" >Game</text>
+<rect x="32" y="1454" width="316" height="219" rx="14" fill="#0d244b" stroke="#21558a"/>
+<clipPath id="art1454_0"><rect x="32" y="1454" width="316" height="169" rx="14" fill="white" stroke="none"/>
+</clipPath><g clip-path="url(#art1454_0)"><svg x="32" y="1454" width="316" height="169" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="art1454_0-g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050816"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#art1454_0-g1)"/>
+  <circle cx="620" cy="140" r="180" fill="#22D3EE" opacity="0.12"/>
+  <circle cx="200" cy="380" r="150" fill="#F59E0B" opacity="0.1"/>
+  <!-- Stars -->
+  <g fill="#E2E8F0" opacity="0.7">
+    <circle cx="90" cy="80" r="2"/><circle cx="230" cy="120" r="3"/><circle cx="340" cy="60" r="2"/>
+    <circle cx="510" cy="95" r="2.5"/><circle cx="720" cy="65" r="2"/><circle cx="680" cy="390" r="3"/>
+    <circle cx="140" cy="310" r="2"/><circle cx="460" cy="410" r="2.5"/>
+  </g>
+  <!-- Spaceship -->
+  <polygon points="290,280 210,245 230,280 210,315" fill="#F59E0B"/>
+  <polygon points="410,280 250,235 280,280 250,325" fill="#38BDF8"/>
+  <polygon points="410,280 315,260 315,300" fill="#E0F2FE"/>
+  <!-- Crystals -->
+  <polygon points="560,175 595,220 560,265 525,220" fill="#22D3EE"/>
+  <polygon points="645,275 672,310 645,345 618,310" fill="#FBBF24"/>
+  <!-- Asteroid -->
+  <polygon points="475,355 520,335 555,365 535,410 480,400" fill="#475569" stroke="#64748B" stroke-width="3"/>
+  <text x="64" y="96" fill="#38BDF8" font-family="sans-serif" font-weight="800" font-size="38">AETHER DRIFT</text>
+  <text x="64" y="130" fill="#94A3B8" font-family="sans-serif" font-size="16">ARCADE SPACE DODGER • HTML5</text>
+</svg>
+</g><text x="190" y="1654" fill="#f1f7ff" font-size="17" font-weight="600" text-anchor="middle">Aether Drift</text>
+<rect x="362" y="1454" width="316" height="219" rx="14" fill="#0d244b" stroke="#21558a"/>
+<clipPath id="art1454_1"><rect x="362" y="1454" width="316" height="169" rx="14" fill="white" stroke="none"/>
+</clipPath><g clip-path="url(#art1454_1)"><svg x="362" y="1454" width="316" height="169" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <rect width="800" height="500" fill="#090D16"/>
+  <circle cx="400" cy="250" r="240" fill="#818CF8" opacity="0.1"/>
+  <!-- 3x3 glowing puzzle grid -->
+  <g transform="translate(260,110)">
+    <rect x="0" y="0" width="84" height="84" rx="14" fill="#1E293B" stroke="#334155" stroke-width="3"/>
+    <rect x="98" y="0" width="84" height="84" rx="14" fill="#6366F1"/>
+    <rect x="196" y="0" width="84" height="84" rx="14" fill="#1E293B" stroke="#334155" stroke-width="3"/>
+    <rect x="0" y="98" width="84" height="84" rx="14" fill="#6366F1"/>
+    <rect x="98" y="98" width="84" height="84" rx="14" fill="#F59E0B"/>
+    <rect x="196" y="98" width="84" height="84" rx="14" fill="#6366F1"/>
+    <rect x="0" y="196" width="84" height="84" rx="14" fill="#1E293B" stroke="#334155" stroke-width="3"/>
+    <rect x="98" y="196" width="84" height="84" rx="14" fill="#6366F1"/>
+    <rect x="196" y="196" width="84" height="84" rx="14" fill="#1E293B" stroke="#334155" stroke-width="3"/>
+  </g>
+  <text x="400" y="452" text-anchor="middle" fill="#F8FAFC" font-family="sans-serif" font-weight="800" font-size="34">CHRONO GRID</text>
+</svg>
+</g><text x="520" y="1654" fill="#f1f7ff" font-size="17" font-weight="600" text-anchor="middle">Chrono Grid</text>
+<rect x="692" y="1454" width="316" height="219" rx="14" fill="#0d244b" stroke="#21558a"/>
+<clipPath id="art1454_2"><rect x="692" y="1454" width="316" height="169" rx="14" fill="white" stroke="none"/>
+</clipPath><g clip-path="url(#art1454_2)"><svg x="692" y="1454" width="316" height="169" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <rect width="800" height="500" fill="#100A1C"/>
+  <circle cx="400" cy="250" r="145" fill="none" stroke="#F59E0B" stroke-width="4" stroke-dasharray="12 10" opacity="0.6"/>
+  <circle cx="400" cy="250" r="46" fill="#F59E0B"/>
+  <circle cx="400" cy="250" r="64" fill="none" stroke="#FDE68A" stroke-width="2" opacity="0.5"/>
+  <!-- Orbiting paddle -->
+  <path d="M 518 166 A 145 145 0 0 1 542 276" fill="none" stroke="#38BDF8" stroke-width="14" stroke-linecap="round"/>
+  <!-- Falling star -->
+  <polygon points="220,120 232,148 262,150 238,168 246,198 220,180 194,198 202,168 178,150 208,148" fill="#FBBF24"/>
+  <!-- Meteor -->
+  <circle cx="620" cy="360" r="24" fill="#F43F5E"/>
+  <text x="64" y="92" fill="#FDE68A" font-family="sans-serif" font-weight="800" font-size="36">STARLIGHT DODGER</text>
+  <text x="64" y="126" fill="#94A3B8" font-family="sans-serif" font-size="16">ORBITAL SURVIVAL PROTOTYPE</text>
+</svg>
+</g><text x="850" y="1654" fill="#f1f7ff" font-size="17" font-weight="600" text-anchor="middle">Starlight Dodger</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffd274" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open" x="32" y="1698"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg><text x="72" y="1719" fill="#ffd274" font-size="22" font-weight="600" >Novel</text>
+<rect x="32" y="1740" width="316" height="298" rx="14" fill="#0d244b" stroke="#21558a"/>
+<clipPath id="art1740_0"><rect x="32" y="1740" width="316" height="248" rx="14" fill="white" stroke="none"/>
+</clipPath><g clip-path="url(#art1740_0)"><svg x="32" y="1740" width="316" height="248" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600">
+  <defs>
+    <linearGradient id="art1740_0-dusk" x2="0" y2="1">
+      <stop stop-color="#172969"/><stop offset=".52" stop-color="#9c8de4"/>
+      <stop offset=".76" stop-color="#ffadad"/><stop offset="1" stop-color="#ffdc9d"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#art1740_0-dusk)"/>
+  <circle cx="273" cy="395" r="73" fill="#fff5d0"/>
+  <path d="M25 336 Q213 340 306 215" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="7 8"/>
+  <path d="M263 210 L355 165 320 238 304 214 281 232 289 213Z" fill="#fff"/>
+  <path d="M289 213 L355 165 304 214 281 232Z" fill="#aac5fc"/>
+  <path d="M0 450H70V420H105V380H128V420H155V476H320V440H400V600H0Z" fill="#59519b"/>
+  <path d="M0 490H230V470H400V600H0Z" fill="#18285e"/>
+  <path d="M0 515H400" stroke="#ffcfa1" stroke-width="9" stroke-dasharray="15 8"/>
+  <g fill="white" text-anchor="middle" font-family="Georgia,serif">
+    <text x="200" y="116" font-size="52" font-style="italic">High’s Dream</text>
+    <text x="200" y="566" font-size="20" letter-spacing="6">SUNSAKI</text>
+  </g>
+</svg>
+</g><text x="190" y="2019" fill="#f1f7ff" font-size="17" font-weight="600" text-anchor="middle">High's Dream</text>
+<rect x="362" y="1740" width="316" height="298" rx="14" fill="#0d244b" stroke="#21558a"/>
+<clipPath id="art1740_1"><rect x="362" y="1740" width="316" height="248" rx="14" fill="white" stroke="none"/>
+</clipPath><g clip-path="url(#art1740_1)"><svg x="362" y="1740" width="316" height="248" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600">
+  <defs>
+    <linearGradient id="art1740_1-nov2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0B1320"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#art1740_1-nov2)"/>
+  <rect x="18" y="18" width="364" height="564" rx="8" fill="none" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="2"/>
+  <!-- Rain & umbrella silhouette -->
+  <g stroke="#38BDF8" stroke-width="1.5" opacity="0.35">
+    <line x1="80" y1="110" x2="65" y2="170"/>
+    <line x1="150" y1="90" x2="135" y2="150"/>
+    <line x1="250" y1="120" x2="235" y2="180"/>
+    <line x1="320" y1="100" x2="305" y2="160"/>
+    <line x1="110" y1="220" x2="95" y2="280"/>
+    <line x1="290" y1="210" x2="275" y2="270"/>
+  </g>
+  <path d="M105 270 Q200 185 295 270 Z" fill="#0F172A" stroke="#38BDF8" stroke-width="3"/>
+  <line x1="200" y1="270" x2="200" y2="350" stroke="#CBD5E1" stroke-width="3"/>
+  <circle cx="200" cy="375" r="8" fill="#38BDF8" opacity="0.5"/>
+  <text x="200" y="76" text-anchor="middle" fill="#38BDF8" font-family="serif" font-size="13" letter-spacing="4">SUNSAKI</text>
+  <text x="200" y="446" text-anchor="middle" fill="#F8FAFC" font-family="serif" font-weight="700" font-size="30">ARSIP KOTA</text>
+  <text x="200" y="484" text-anchor="middle" fill="#7DD3FC" font-family="serif" font-weight="700" font-size="34">HUJAN</text>
+  <text x="200" y="538" text-anchor="middle" fill="#94A3B8" font-family="sans-serif" font-size="12">MISTERI • DRAMA</text>
+</svg>
+</g><text x="520" y="2019" fill="#f1f7ff" font-size="17" font-weight="600" text-anchor="middle">Arsip Kota Hujan</text>
+<rect x="692" y="1740" width="316" height="298" rx="14" fill="#0d244b" stroke="#21558a"/>
+<clipPath id="art1740_2"><rect x="692" y="1740" width="316" height="248" rx="14" fill="white" stroke="none"/>
+</clipPath><g clip-path="url(#art1740_2)"><svg x="692" y="1740" width="316" height="248" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600">
+  <defs>
+    <linearGradient id="art1740_2-nov3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2E1065"/>
+      <stop offset="55%" stop-color="#7C2D12"/>
+      <stop offset="100%" stop-color="#090B10"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#art1740_2-nov3)"/>
+  <rect x="18" y="18" width="364" height="564" rx="8" fill="none" stroke="#FB7185" stroke-opacity="0.45" stroke-width="2"/>
+  <circle cx="200" cy="240" r="84" fill="#F59E0B" opacity="0.85"/>
+  <polygon points="40,360 155,250 245,320 320,235 360,360" fill="#090B10" opacity="0.88"/>
+  <text x="200" y="76" text-anchor="middle" fill="#FDE68A" font-family="serif" font-size="13" letter-spacing="4">SUNSAKI</text>
+  <text x="200" y="446" text-anchor="middle" fill="#F8FAFC" font-family="serif" font-weight="700" font-size="28">KRONIK LANGIT</text>
+  <text x="200" y="484" text-anchor="middle" fill="#FDBA74" font-family="serif" font-weight="700" font-size="34">SENJA</text>
+  <text x="200" y="538" text-anchor="middle" fill="#CBD5E1" font-family="sans-serif" font-size="12">SCI-FI • EKSKLUSIF</text>
+</svg>
+</g><text x="850" y="2019" fill="#f1f7ff" font-size="17" font-weight="600" text-anchor="middle">Kronik Langit Senja</text>
+<text x="32" y="2090" fill="#ddf7ff" font-size="29" font-weight="800" letter-spacing="2">PENCAPAIAN</text>
+<rect x="326" y="2078" width="680" height="2" rx="14" fill="url(#neon)" stroke="none"/>
+<rect x="32" y="2116" width="976" height="49" rx="8" fill="#0c2041" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#47f5cb" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-gamepad2" x="49" y="2129"><line x1="6" x2="10" y1="11" y2="11"></line><line x1="8" x2="8" y1="9" y2="13"></line><line x1="15" x2="15.01" y1="12" y2="12"></line><line x1="18" x2="18.01" y1="10" y2="10"></line><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"></path></svg><text x="89" y="2148" fill="#47f5cb" font-size="19" font-weight="600" >2025</text>
+<text x="164" y="2148" fill="#f1fbff" font-size="19" font-weight="600" >Finalis 10 Besar Nusantara Indie Game Jam</text>
+<rect x="32" y="2171" width="976" height="49" rx="8" fill="#0c2041" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#47f5cb" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-gamepad2" x="49" y="2184"><line x1="6" x2="10" y1="11" y2="11"></line><line x1="8" x2="8" y1="9" y2="13"></line><line x1="15" x2="15.01" y1="12" y2="12"></line><line x1="18" x2="18.01" y1="10" y2="10"></line><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"></path></svg><text x="89" y="2203" fill="#47f5cb" font-size="19" font-weight="600" >2025</text>
+<text x="164" y="2203" fill="#f1fbff" font-size="19" font-weight="600" >Lulusan Terbaik Track Game Programming Bootcamp</text>
+<rect x="32" y="2226" width="976" height="49" rx="8" fill="#0c2041" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#59eaff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-globe" x="49" y="2239"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg><text x="89" y="2258" fill="#59eaff" font-size="19" font-weight="600" >2025</text>
+<text x="164" y="2258" fill="#f1fbff" font-size="19" font-weight="600" >Perancang Portal Akademik &amp; Katalog UMKM Mahasiswa</text>
+<rect x="32" y="2281" width="976" height="49" rx="8" fill="#0c2041" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#ff8fd9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-palette" x="49" y="2294"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path></svg><text x="89" y="2313" fill="#ff8fd9" font-size="19" font-weight="600" >2024</text>
+<text x="164" y="2313" fill="#f1fbff" font-size="19" font-weight="600" >Karya Pilihan Pameran Ilustrasi &amp; Aset 3D Mahasiswa</text>
+<rect x="32" y="2336" width="976" height="49" rx="8" fill="#0c2041" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#ffd274" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open" x="49" y="2349"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg><text x="89" y="2368" fill="#ffd274" font-size="19" font-weight="600" >2024</text>
+<text x="164" y="2368" fill="#f1fbff" font-size="19" font-weight="600" >Penulis Terpilih Antologi Fiksi Spekulatif Pemuda</text>
+<rect x="32" y="2391" width="976" height="49" rx="8" fill="#0c2041" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#78afff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text" x="49" y="2404"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg><text x="89" y="2423" fill="#78afff" font-size="19" font-weight="600" >2025</text>
+<text x="164" y="2423" fill="#f1fbff" font-size="19" font-weight="600" >Koordinator Administrasi, Tata Naskah &amp; Rekap Keuangan Excel</text>
+<rect x="32" y="2462" width="976" height="2" rx="14" fill="url(#neon)" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#59eaff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail" x="40" y="2492"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg><text x="78" y="2513" fill="#59eaff" font-size="19" font-weight="600" >denisfirmansyah55@gmail.com</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#47f5cb" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle" x="445" y="2492"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg><text x="483" y="2513" fill="#47f5cb" font-size="19" font-weight="600" >+62 821-1930-3258</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b2a0ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-linkedin" x="755" y="2492"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg><text x="793" y="2513" fill="#b2a0ff" font-size="19" font-weight="600" >Denis Firmansyah</text>
+</svg>

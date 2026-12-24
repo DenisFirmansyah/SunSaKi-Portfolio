@@ -1,3 +1,4 @@
+import { usePreferences } from '../../context/Preferences';
 import { useEffect, useState } from 'react';
 import { ExternalLink } from 'lucide-react';
 import { usePortfolioData } from '../../context/PortfolioDataContext';
@@ -23,6 +24,9 @@ const ALL_CATEGORIES: SkillCategoryKey[] = [
 ];
 
 export function AchievementsSection() {
+  const { t } = usePreferences();
+  const label = (key: keyof typeof CATEGORY_LABELS) =>
+    t(CATEGORY_LABELS[key], key === 'semua' ? 'All' : key === 'dokumen' ? 'Documents' : CATEGORY_LABELS[key]);
   const { dataset } = usePortfolioData();
   const { achievements: visibilityMap } = dataset.settings;
   const [activeFilter, setActiveFilter] = useState<SkillCategoryKey | 'semua'>(
@@ -61,10 +65,10 @@ export function AchievementsSection() {
         <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
           <div>
             <p className="text-xs font-medium tracking-widest text-amber-400 uppercase">
-              Rekam Jejak
+              {t('Rekam Jejak','Milestones')}
             </p>
             <h2 className="font-display mt-2 text-2xl font-bold text-white sm:text-3xl">
-              Pencapaian &amp; Pengalaman
+              {t('Pencapaian & Pengalaman','Achievements & experience')}
             </h2>
           </div>
 
@@ -78,11 +82,11 @@ export function AchievementsSection() {
                   onClick={() => setActiveFilter(key)}
                   className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                     active
-                      ? 'border-white bg-white text-slate-950'
+                      ? 'border-white bg-ink text-page'
                       : 'border-white/[0.08] text-slate-400 hover:border-white/25 hover:text-white'
                   }`}
                 >
-                  {CATEGORY_LABELS[key]}
+                  {label(key)}
                 </button>
               );
             })}
@@ -93,12 +97,12 @@ export function AchievementsSection() {
           {filtered.map((ach) => (
             <article
               key={ach.id}
-              className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#111318] p-5 transition-colors hover:border-white/20"
+              className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-panel p-5 transition-colors hover:border-white/20"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 text-[11px] font-medium text-slate-400">
                   <span className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2 py-0.5 text-slate-300">
-                    {CATEGORY_LABELS[ach.category]}
+                    {label(ach.category)}
                   </span>
                   <span>{ach.year}</span>
                 </div>
@@ -122,7 +126,7 @@ export function AchievementsSection() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-200 underline decoration-white/25 underline-offset-4 hover:text-amber-300"
                   >
-                    Lihat Kredensial
+                    {t('Lihat Kredensial','View credential')}
                     <ExternalLink className="h-3 w-3" />
                   </a>
                 </div>

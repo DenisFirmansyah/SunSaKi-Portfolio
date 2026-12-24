@@ -388,7 +388,7 @@ export function NovelWordEditor({
 
   if (novels.length === 0) {
     return (
-      <div className="rounded-2xl border border-white/10 bg-[#111318] p-10 text-center text-sm text-slate-400">
+      <div className="rounded-2xl border border-white/10 bg-panel p-10 text-center text-sm text-slate-400">
         Belum ada data novel. Tambahkan novel terlebih dahulu melalui tab JSON.
       </div>
     );
@@ -417,9 +417,9 @@ export function NovelWordEditor({
   );
 
   return (
-    <section className="flex h-[78vh] min-h-[560px] max-h-[860px] flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0E1015]">
+    <section className="flex h-[78vh] min-h-[560px] max-h-[860px] flex-col overflow-hidden rounded-2xl border border-white/10 bg-inset">
       {/* Fixed Top Bar */}
-      <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#111318] px-4 py-2.5">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-panel px-4 py-2.5">
         <div className="flex min-w-0 flex-wrap items-center gap-2.5">
           <button
             type="button"
@@ -442,7 +442,7 @@ export function NovelWordEditor({
               setSelectedChapterIdx(0);
             }}
             aria-label="Pilih Novel"
-            className="max-w-[240px] rounded-lg border border-white/10 bg-[#0A0B0E] px-3 py-1.5 text-xs font-semibold text-white focus:border-amber-400 focus:outline-none"
+            className="max-w-[240px] rounded-lg border border-white/10 bg-page px-3 py-1.5 text-xs font-semibold text-white focus:border-amber-400 focus:outline-none"
           >
             {novels.map((n) => (
               <option key={n.id} value={n.id}>
@@ -496,7 +496,7 @@ export function NovelWordEditor({
       <div className="flex min-h-0 flex-1 overflow-hidden">
         {/* Left Sidebar — Episode List */}
         {sidebarOpen && activeNovel && (
-          <aside className="flex w-60 shrink-0 flex-col border-r border-white/10 bg-[#0C0E12] sm:w-64">
+          <aside className="flex w-60 shrink-0 flex-col border-r border-white/10 bg-inset sm:w-64">
             <div className="shrink-0 space-y-2 border-b border-white/[0.08] p-3">
               <div className="relative">
                 <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
@@ -505,7 +505,7 @@ export function NovelWordEditor({
                   value={episodeSearch}
                   onChange={(e) => setEpisodeSearch(e.target.value)}
                   placeholder="Cari nomor / judul..."
-                  className="w-full rounded-lg border border-white/[0.08] bg-[#090A0D] py-1.5 pr-3 pl-8 text-xs text-slate-200 placeholder:text-slate-500 focus:border-amber-400 focus:outline-none"
+                  className="w-full rounded-lg border border-white/[0.08] bg-inset py-1.5 pr-3 pl-8 text-xs text-slate-200 placeholder:text-slate-500 focus:border-amber-400 focus:outline-none"
                 />
               </div>
               <button
@@ -574,7 +574,7 @@ export function NovelWordEditor({
           {activeChapter ? (
             <>
               {/* Fixed Metadata Strip */}
-              <div className="flex shrink-0 flex-wrap items-center gap-2 border-b border-white/[0.08] bg-[#101217] px-4 py-2.5">
+              <div className="flex shrink-0 flex-wrap items-center gap-2 border-b border-white/[0.08] bg-inset px-4 py-2.5">
                 <input
                   type="number"
                   min={1}
@@ -585,7 +585,7 @@ export function NovelWordEditor({
                   }}
                   aria-label="Nomor episode"
                   placeholder="No."
-                  className="w-16 rounded-lg border border-white/10 bg-[#090A0D] px-2.5 py-1.5 text-xs font-semibold text-amber-300 focus:border-amber-400 focus:outline-none"
+                  className="w-16 rounded-lg border border-white/10 bg-inset px-2.5 py-1.5 text-xs font-semibold text-amber-300 focus:border-amber-400 focus:outline-none"
                 />
                 <input
                   type="text"
@@ -596,7 +596,7 @@ export function NovelWordEditor({
                   }}
                   aria-label="Judul episode"
                   placeholder="Judul episode..."
-                  className="min-w-[180px] flex-1 rounded-lg border border-white/10 bg-[#090A0D] px-3 py-1.5 text-xs font-medium text-white focus:border-amber-400 focus:outline-none"
+                  className="min-w-[180px] flex-1 rounded-lg border border-white/10 bg-inset px-3 py-1.5 text-xs font-medium text-white focus:border-amber-400 focus:outline-none"
                 />
                 <input
                   type="text"
@@ -607,12 +607,12 @@ export function NovelWordEditor({
                   }}
                   aria-label="Tanggal terbit (opsional)"
                   placeholder="Tanggal (opsional)"
-                  className="w-36 rounded-lg border border-white/10 bg-[#090A0D] px-3 py-1.5 text-xs text-slate-300 placeholder:text-slate-500 focus:border-amber-400 focus:outline-none"
+                  className="w-36 rounded-lg border border-white/10 bg-inset px-3 py-1.5 text-xs text-slate-300 placeholder:text-slate-500 focus:border-amber-400 focus:outline-none"
                 />
               </div>
 
               {/* Fixed Formatting Toolbar — Selalu terlihat meski scroll di bagian paling bawah */}
-              <div className="flex shrink-0 flex-wrap items-center gap-0.5 border-b border-white/10 bg-[#14171F] px-3 py-1.5">
+              <div className="flex shrink-0 flex-wrap items-center gap-0.5 border-b border-white/10 bg-inset px-3 py-1.5">
                 {toolBtn(false, 'Urungkan (Undo)', () => execCommand('undo'), <Undo2 className="h-3.5 w-3.5" />)}
                 {toolBtn(false, 'Ulangi (Redo)', () => execCommand('redo'), <Redo2 className="h-3.5 w-3.5" />)}
 
@@ -666,20 +666,20 @@ export function NovelWordEditor({
 
               {/* Optional Find & Replace Bar (Fixed under toolbar) */}
               {showFind && (
-                <div className="flex shrink-0 flex-wrap items-center gap-2 border-b border-white/10 bg-[#0F1219] px-4 py-2 text-xs">
+                <div className="flex shrink-0 flex-wrap items-center gap-2 border-b border-white/10 bg-inset px-4 py-2 text-xs">
                   <input
                     type="text"
                     value={findQuery}
                     onChange={(e) => setFindQuery(e.target.value)}
                     placeholder="Cari teks..."
-                    className="w-40 rounded-md border border-white/10 bg-[#090A0D] px-2.5 py-1 text-white focus:border-amber-400 focus:outline-none"
+                    className="w-40 rounded-md border border-white/10 bg-inset px-2.5 py-1 text-white focus:border-amber-400 focus:outline-none"
                   />
                   <input
                     type="text"
                     value={replaceQuery}
                     onChange={(e) => setReplaceQuery(e.target.value)}
                     placeholder="Ganti dengan..."
-                    className="w-40 rounded-md border border-white/10 bg-[#090A0D] px-2.5 py-1 text-white focus:border-amber-400 focus:outline-none"
+                    className="w-40 rounded-md border border-white/10 bg-inset px-2.5 py-1 text-white focus:border-amber-400 focus:outline-none"
                   />
                   <button
                     type="button"
@@ -710,8 +710,8 @@ export function NovelWordEditor({
               )}
 
               {/* Independently Scrollable Word-Style Document Canvas */}
-              <div className="flex-1 overflow-y-auto bg-[#08090C] px-4 py-6 sm:px-8 sm:py-8">
-                <div className="mx-auto min-h-full max-w-3xl rounded-xl border border-white/[0.08] bg-[#12141B] px-6 py-8 shadow-sm sm:px-12 sm:py-10">
+              <div className="flex-1 overflow-y-auto bg-inset px-4 py-6 sm:px-8 sm:py-8">
+                <div className="mx-auto min-h-full max-w-3xl rounded-xl border border-white/[0.08] bg-inset px-6 py-8 shadow-sm sm:px-12 sm:py-10">
                   <div
                     ref={editorRef}
                     contentEditable
@@ -726,7 +726,7 @@ export function NovelWordEditor({
               </div>
 
               {/* Fixed Bottom Status Bar */}
-              <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-[#111318] px-4 py-2 text-[11px] text-slate-400">
+              <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-panel px-4 py-2 text-[11px] text-slate-400">
                 <div className="flex flex-wrap items-center gap-3">
                   <span>{metrics.words.toLocaleString('id-ID')} kata</span>
                   <span>•</span>

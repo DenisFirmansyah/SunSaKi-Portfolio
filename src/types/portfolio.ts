@@ -3,6 +3,8 @@ export type WorkCategoryKey = 'website' | '3d' | '2d' | 'game' | 'novel';
 export type SkillCategoryKey = WorkCategoryKey | 'dokumen';
 
 export interface VisibilitySettings {
+  hiddenSkills?: Record<string, string[]>;
+  hiddenGroups?: string[];
   showcase: Record<WorkCategoryKey, boolean>;
   achievements: Record<SkillCategoryKey, boolean>;
 }
@@ -20,7 +22,6 @@ export interface ContactInfo {
   email: string;
   whatsappNumber: string;
   whatsappDisplay: string;
-  instagramHandle: string;
   linkedinName: string;
   linkedinUrl: string;
 }
