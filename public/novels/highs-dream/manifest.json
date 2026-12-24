@@ -1,0 +1,107 @@
+{
+  "startNodeId": "ep01_prolog",
+  "characters": [
+    {
+      "code": "c",
+      "name": "Cornellia"
+    },
+    {
+      "code": "r",
+      "name": "Regina"
+    },
+    {
+      "code": "s",
+      "name": "Seraphine"
+    },
+    {
+      "code": "t",
+      "name": "Tiane"
+    },
+    {
+      "code": "v",
+      "name": "Vierra"
+    },
+    {
+      "code": "h",
+      "name": "Hana"
+    },
+    {
+      "code": "w",
+      "name": "Weiss"
+    },
+    {
+      "code": "x",
+      "name": "Netral / Awal"
+    }
+  ],
+  "episodes": [
+    {
+      "id": "ep01_prolog",
+      "number": 1,
+      "title": "Prolog",
+      "routeLabel": "Jalur Utama",
+      "characterCodes": [
+        "x"
+      ],
+      "episodeFile": "novels/highs-dream/episodes/ep01_prolog.json",
+      "nextNodeId": "ep02_indigo",
+      "content": []
+    },
+    {
+      "id": "ep02_indigo",
+      "number": 2,
+      "title": "Pemandangan Gadis Berambut Indigo",
+      "routeLabel": "Titik Percabangan",
+      "characterCodes": [
+        "c"
+      ],
+      "episodeFile": "novels/highs-dream/episodes/ep02_indigo.json",
+      "choicePrompt": "Opsi Alur Cerita",
+      "choices": [
+        {
+          "id": "opt_2a",
+          "label": "2.0a. Menka menyalin jawaban dengan nilai akhir lebih dari 70%.",
+          "characterCodes": [
+            "c"
+          ],
+          "nextNodeId": "ep03_2a"
+        },
+        {
+          "id": "opt_2b",
+          "label": "2.0b. Menka menyalin jawaban dengan nilai akhir kurang dari 70%.",
+          "characterCodes": [
+            "x"
+          ],
+          "nextNodeId": "ep03_2b"
+        }
+      ],
+      "content": []
+    },
+    {
+      "id": "ep03_2a",
+      "number": 3,
+      "title": "Dampak Nilai Di Atas 70%",
+      "routeLabel": "Cabang 2.0a (>70%)",
+      "characterCodes": [
+        "c"
+      ],
+      "episodeFile": "novels/highs-dream/episodes/ep03_2a.json",
+      "isEnding": true,
+      "endingTitle": "Akhir Cabang Sementara — 2.0a",
+      "content": []
+    },
+    {
+      "id": "ep03_2b",
+      "number": 3,
+      "title": "Dampak Nilai Di Bawah 70%",
+      "routeLabel": "Cabang 2.0b (<70%)",
+      "characterCodes": [
+        "x"
+      ],
+      "episodeFile": "novels/highs-dream/episodes/ep03_2b.json",
+      "isEnding": true,
+      "endingTitle": "Akhir Cabang Sementara — 2.0b",
+      "content": []
+    }
+  ]
+}

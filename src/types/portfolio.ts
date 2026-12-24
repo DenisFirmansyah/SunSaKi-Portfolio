@@ -133,12 +133,41 @@ export interface GameItem {
   features?: string[];
 }
 
+export interface NovelCharacterDef {
+  code: string;
+  name: string;
+}
+
+export interface NovelBranchChoice {
+  id: string;
+  label: string;
+  characterCodes?: string[];
+  responseHtml?: string;
+  nextNodeId?: string;
+}
+
+export interface NovelBranchManifest {
+  startNodeId: string;
+  characters?: NovelCharacterDef[];
+  episodes: NovelChapter[];
+}
+
 export interface NovelChapter {
+  id?: string;
   number: number;
   title: string;
+  routeLabel?: string;
+  characterCodes?: string[];
   publishedAt?: string;
   content: string[];
   contentHtml?: string;
+  isEnding?: boolean;
+  endingTitle?: string;
+  choicePrompt?: string;
+  choices?: NovelBranchChoice[];
+  afterChoiceHtml?: string;
+  nextNodeId?: string;
+  episodeFile?: string;
 }
 
 export interface NovelItem {
@@ -152,6 +181,10 @@ export interface NovelItem {
   isReadable: boolean;
   accessRequestNote?: string;
   accessRequestUrl?: string;
+  storyMode?: 'linear' | 'branching';
+  startNodeId?: string;
+  characters?: NovelCharacterDef[];
+  manifestUrl?: string;
   chapters: NovelChapter[];
 }
 

@@ -20,7 +20,7 @@ Karena **GitHub Pages adalah layanan *static hosting*** (tidak memiliki server/d
 
 ### Kesimpulan Rekomendasi
 1. **Utama & Terbaik: Mode Developer Berbasis File JSON (`src/data/*.json`)** yang dipadukan dengan **GitHub Actions Auto-Deploy** (`.github/workflows/deploy.yml`). Begitu Anda mengedit file JSON dan melakukan *push* (atau edit langsung di web `github.com` lalu klik *Commit changes*), website otomatis membangun ulang dan tayang dalam ±1–2 menit.
-2. **Alat Bantu Opsional yang Sudah Disediakan: `Studio Data Owner` (`#/editor`)**. Di bagian paling bawah footer terdapat tombol kecil **Studio Data Owner**. Halaman ini memberi Anda antarmuka visual untuk mengedit bio, toggle akses novel (`isReadable`), menguji tampilan **secara lokal di browser**, mengunduh/menyalin file JSON, atau melakukan *commit* langsung ke repositori GitHub menggunakan *Fine-Grained Personal Access Token* milik Anda sendiri (token tidak pernah disimpan di kode sumber).
+2. **Alat Bantu Lokal: `Studio Data Owner` (`#/editor`)**. Tombol dan rute **Studio Data Owner** **otomatis disembunyikan & dinonaktifkan pada build produksi (GitHub Pages)** agar tidak bisa dilihat atau dibuka oleh pengunjung. Studio hanya aktif saat Anda menjalankan proyek secara lokal (`npm run dev`), atau jika secara sadar mengaktifkan variabel lingkungan `VITE_ENABLE_STUDIO=true`.
 
 ---
 
@@ -141,7 +141,22 @@ Untuk memudahkan penulisan maupun revisi episode panjang (hingga ratusan episode
 2. Di panel kiri, cari episode berdasarkan nomor/judul, klik **Episode Baru**, atau pilih episode yang ingin disunting.
 3. Toolbar formatting (**Undo/Redo, Paragraf, H2/H3, Bold, Italic, Underline, Strikethrough, Perataan, Kutipan, Daftar Poin/Nomor, Pemisah Adegan, Bersihkan Format, dan Cari & Ganti**) dirancang dengan **overflow internal** sehingga selalu terlihat dan dapat dioperasikan meski Anda sedang menggulir di bagian paling bawah naskah.
 4. Gunakan `Ctrl+S` atau tombol **Simpan Episode** untuk menyimpan ke pratinjau lokal. Hasil formatting disimpan pada field `contentHtml` (disanitasi aman saat dirender di halaman baca).
-5. Klik **Unduh JSON** untuk mendapatkan `novels.json` terbaru lalu ganti file di `src/data/novels.json` pada repositori GitHub Anda.
+5. Klik **Unduh JSON** (`novels.json`) untuk novel linear, atau **Unduh Episode** + **Unduh Manifest** untuk novel bercabang berbasis split-file.
+
+#### Novel Bercabang & Arsitektur Split-File (`High's Dream`)
+Untuk novel bercabang dengan banyak episode agar waktu muat GitHub Pages tetap ringan:
+- **`public/novels/<slug>/manifest.json`**: berisi `startNodeId`, daftar kode karakter (`characters`), serta daftar metadata episode ringan (`id`, `number`, `title`, `routeLabel`, `episodeFile`, `nextNodeId`, `isEnding`, dan `choices` tanpa teks panjang).
+- **`public/novels/<slug>/episodes/<nodeId>.json`**: berisi isi cerita per episode (`content`, `contentHtml`, `choicePrompt`, `choices[].responseHtml`, dan `afterChoiceHtml`) yang baru dimuat (*lazy load*) saat pembaca membuka episode tersebut.
+- Pada `src/data/novels.json`, set `"storyMode": "branching"`, `"startNodeId"`, dan `"manifestUrl": "novels/<slug>/manifest.json"` (dengan `"chapters": []`).
+- **Fitur Pembaca Bercabang**:
+  - Pilihan interaktif menampilkan teks respons khusus (`responseHtml`) dan teks lanjutan (`afterChoiceHtml`), lalu membuka tombol *Episode Berikutnya* sesuai rute yang dipilih.
+  - Progres, pilihan, dan ending yang sudah dibuka disimpan otomatis di `localStorage` pembaca (`sunsaki.novel.progress.v1`).
+  - Daftar episode & tab **Peta Rute** bersifat **anti-spoiler**: hanya menampilkan episode yang sudah pernah dikunjungi.
+- **Mengedit Percabangan di Studio Lokal**:
+  - Buka `npm run dev` → **Studio Data Owner → Editor Novel (Word Mode)**.
+  - Ubah mode ke **Bercabang**, gunakan tab **Naskah Utama**, **Percabangan & Opsi**, dan **Lanjutan Setelah Pilihan**.
+  - Klik tombol **Validasi** untuk mendeteksi ID duplikat, `nextNodeId` putus, atau node yang tidak terjangkau dari episode awal.
+  - Klik **Episode** (`<id>.json`) untuk menyimpan ke `public/novels/<slug>/episodes/`, dan **Manifest** (`manifest.json`) untuk memperbarui `public/novels/<slug>/manifest.json`.
 
 ### H. Mengaktifkan / Menonaktifkan Showcase & Pencapaian per Kategori (`src/data/settings.json`)
 Buka **Studio Data Owner → Visibilitas & Ringkasan** untuk menyalakan atau mematikan tampilan tiap kategori secara independen:

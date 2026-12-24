@@ -8,6 +8,7 @@ import { HomePage } from './pages/HomePage';
 import { GameDetailPage } from './pages/GameDetailPage';
 import { NovelDetailPage } from './pages/NovelDetailPage';
 import { NovelChapterPage } from './pages/NovelChapterPage';
+import { IS_STUDIO_ENABLED } from './utils/studioAccess';
 
 const EditorPage = lazy(() =>
   import('./pages/EditorPage').then((m) => ({ default: m.EditorPage }))
@@ -37,20 +38,22 @@ export function App() {
                 path="/novel/:slug/chapter/:chapterNumber"
                 element={<NovelChapterPage />}
               />
-              <Route
-                path="/editor"
-                element={
-                  <Suspense
-                    fallback={
-                      <div className="mx-auto max-w-5xl px-4 py-20 text-center text-sm text-slate-400">
-                        Memuat Studio Data Owner...
-                      </div>
-                    }
-                  >
-                    <EditorPage />
-                  </Suspense>
-                }
-              />
+              {IS_STUDIO_ENABLED && (
+                <Route
+                  path="/editor"
+                  element={
+                    <Suspense
+                      fallback={
+                        <div className="mx-auto max-w-5xl px-4 py-20 text-center text-sm text-slate-400">
+                          Memuat Studio Data Owner...
+                        </div>
+                      }
+                    >
+                      <EditorPage />
+                    </Suspense>
+                  }
+                />
+              )}
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </div>

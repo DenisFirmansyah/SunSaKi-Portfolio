@@ -1,15 +1,30 @@
 import { usePreferences } from '../context/Preferences';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
+  CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  GitBranch,
+  Loader2,
   Lock,
   Minus,
   Plus,
+  Sparkles,
 } from 'lucide-react';
 import { usePortfolioData } from '../context/PortfolioDataContext';
+import type { NovelBranchManifest, NovelChapter } from '../types/portfolio';
+import {
+  getChapterKey,
+  loadEpisodeContent,
+  loadNovelManifest,
+} from '../utils/novelLoader';
+import {
+  getNovelProgress,
+  recordEpisodeChoice,
+  recordEpisodeVisit,
+} from '../utils/novelProgress';
 import { sanitizeRichHtml } from '../utils/richText';
 
 type ReaderTheme = 'dark' | 'sepia' | 'light';
@@ -20,11 +35,81 @@ export function NovelChapterPage() {
     slug: string;
     chapterNumber: string;
   }>();
-  const { dataset } = usePortfolioData();
+  const { dataset, isUsingLocalDraft } = usePortfolioData();
   const novel = dataset.novels.find((n) => n.slug === slug);
 
   const [fontSize, setFontSize] = useState(18);
   const [theme, setTheme] = useState<ReaderTheme>('dark');
+
+  const [manifest, setManifest] = useState<NovelBranchManifest | null>(null);
+  const [chapter, setChapter] = useState<NovelChapter | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [selectedChoiceId, setSelectedChoiceId] = useState<string | null>(null);
+  const [prevVisitedKey, setPrevVisitedKey] = useState<string | null>(null);
+
+  const isBranching = novel?.storyMode === 'branching';
+
+  useEffect(() => {
+    if (!novel || !novel.isReadable) {
+      setLoading(false);
+      setManifest(null);
+      setChapter(null);
+      return;
+    }
+
+    let cancelled = false;
+    setLoading(true);
+    setLoadError(null);
+
+    const preferInline = isUsingLocalDraft && novel.chapters.length > 0;
+
+    loadNovelManifest(novel, preferInline)
+      .then(async (loadedManifest) => {
+        if (cancelled) return;
+        setManifest(loadedManifest);
+
+        const param = chapterNumber ?? '';
+        const foundMeta =
+          loadedManifest.episodes.find((ep) => getChapterKey(ep) === param) ||
+          loadedManifest.episodes.find((ep) => String(ep.number) === param);
+
+        if (!foundMeta) {
+          setChapter(null);
+          return;
+        }
+
+        const fullEp = await loadEpisodeContent(foundMeta, preferInline);
+        if (cancelled) return;
+        setChapter(fullEp);
+
+        if (isBranching) {
+          const epKey = getChapterKey(fullEp);
+          const prog = recordEpisodeVisit(novel.slug, epKey, Boolean(fullEp.isEnding));
+          const savedChoice = prog.choicesMade[epKey] ?? null;
+          setSelectedChoiceId(savedChoice);
+
+          const visitIdx = prog.visitedNodeIds.indexOf(epKey);
+          setPrevVisitedKey(
+            visitIdx > 0 ? prog.visitedNodeIds[visitIdx - 1] : null
+          );
+        } else {
+          setSelectedChoiceId(null);
+          setPrevVisitedKey(null);
+        }
+      })
+      .catch((err) => {
+        if (cancelled) return;
+        setLoadError((err as Error).message);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [novel, chapterNumber, isBranching, isUsingLocalDraft]);
 
   if (!novel) {
     return (
@@ -55,7 +140,10 @@ export function NovelChapterPage() {
             {t('Novel Ini Memerlukan Akses Baca', 'Reading access required')}
           </h1>
           <p className="mt-2 text-sm text-slate-300">
-            {t('Chapter tidak tersedia untuk pembacaan publik.', 'These chapters are unavailable for public reading.')}
+            {t(
+              'Chapter tidak tersedia untuk pembacaan publik.',
+              'These chapters are unavailable for public reading.'
+            )}
           </p>
           <Link
             to={`/novel/${novel.slug}`}
@@ -69,9 +157,31 @@ export function NovelChapterPage() {
     );
   }
 
-  const num = Number(chapterNumber);
-  const currentIndex = novel.chapters.findIndex((c) => c.number === num);
-  const chapter = currentIndex >= 0 ? novel.chapters[currentIndex] : undefined;
+  if (loading) {
+    return (
+      <main className="mx-auto max-w-3xl px-4 py-24 text-center text-sm text-slate-400">
+        <Loader2 className="mx-auto mb-3 h-6 w-6 animate-spin text-amber-400" />
+        {t('Memuat isi episode...', 'Loading episode...')}
+      </main>
+    );
+  }
+
+  if (loadError) {
+    return (
+      <main className="mx-auto max-w-3xl px-4 py-20 text-center">
+        <div className="rounded-2xl border border-rose-400/30 bg-rose-500/10 p-6 text-sm text-rose-200">
+          {loadError}
+        </div>
+        <Link
+          to={`/novel/${novel.slug}`}
+          className="mt-6 inline-flex items-center gap-2 rounded-xl bg-amber-400 px-5 py-2.5 text-sm font-bold text-slate-950"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          {t('Kembali ke Detail Novel', 'Back to novel details')}
+        </Link>
+      </main>
+    );
+  }
 
   if (!chapter) {
     return (
@@ -90,12 +200,50 @@ export function NovelChapterPage() {
     );
   }
 
-  const prevChapter =
-    currentIndex > 0 ? novel.chapters[currentIndex - 1] : null;
-  const nextChapter =
-    currentIndex < novel.chapters.length - 1
-      ? novel.chapters[currentIndex + 1]
+  const episodes = manifest?.episodes ?? novel.chapters;
+  const activeKey = getChapterKey(chapter);
+  const currentIndex = episodes.findIndex((c) => getChapterKey(c) === activeKey);
+
+  // Branching choice resolution
+  const hasChoices = Boolean(
+    isBranching && chapter.choices && chapter.choices.length > 0
+  );
+  const selectedChoice = hasChoices
+    ? chapter.choices?.find((c) => c.id === selectedChoiceId) ?? null
+    : null;
+
+  const findEpisodeByKey = (key?: string | null) =>
+    key ? episodes.find((e) => getChapterKey(e) === key) ?? null : null;
+
+  // Linear nav fallback
+  const linearPrev = currentIndex > 0 ? episodes[currentIndex - 1] : null;
+  const linearNext =
+    currentIndex >= 0 && currentIndex < episodes.length - 1
+      ? episodes[currentIndex + 1]
       : null;
+
+  const resolvedPrevEp = isBranching
+    ? findEpisodeByKey(prevVisitedKey)
+    : linearPrev;
+
+  const resolvedNextId = isBranching
+    ? selectedChoice?.nextNodeId || (!hasChoices ? chapter.nextNodeId : undefined)
+    : undefined;
+  const resolvedNextEp = isBranching
+    ? findEpisodeByKey(resolvedNextId)
+    : linearNext;
+
+  const handleSelectChoice = (choiceId: string) => {
+    setSelectedChoiceId(choiceId);
+    if (isBranching) {
+      recordEpisodeChoice(novel.slug, activeKey, choiceId);
+      const saved = getNovelProgress(novel.slug);
+      const visitIdx = saved?.visitedNodeIds.indexOf(activeKey) ?? -1;
+      if (visitIdx > 0 && saved) {
+        setPrevVisitedKey(saved.visitedNodeIds[visitIdx - 1]);
+      }
+    }
+  };
 
   const themeClass =
     theme === 'sepia'
@@ -103,6 +251,27 @@ export function NovelChapterPage() {
       : theme === 'light'
         ? 'bg-[#F8FAFC] text-[#0F172A] border-slate-200'
         : 'bg-[#10141F] text-[#E2E8F0] border-white/10';
+
+  const choiceBoxClass =
+    theme === 'sepia'
+      ? 'bg-[#EAE0C8]/75 border-[#CBBBA0] text-[#2C2216]'
+      : theme === 'light'
+        ? 'bg-slate-100 border-slate-300 text-slate-900'
+        : 'bg-white/[0.04] border-white/15 text-slate-100';
+
+  const choiceBtnIdle =
+    theme === 'sepia'
+      ? 'border-[#CBBBA0] bg-[#F4ECD8] hover:border-[#8C6A2E]'
+      : theme === 'light'
+        ? 'border-slate-300 bg-white hover:border-sky-600'
+        : 'border-white/10 bg-[#0A0F1A] hover:border-amber-400/60';
+
+  const choiceBtnActive =
+    theme === 'sepia'
+      ? 'border-[#8C6A2E] bg-[#8C6A2E]/15 ring-1 ring-[#8C6A2E]/40'
+      : theme === 'light'
+        ? 'border-sky-600 bg-sky-50 ring-1 ring-sky-500/30'
+        : 'border-amber-400 bg-amber-500/15 ring-1 ring-amber-400/40';
 
   return (
     <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
@@ -142,9 +311,9 @@ export function NovelChapterPage() {
           <div className="flex items-center gap-1 rounded-lg border border-white/10 bg-inset p-1">
             {(
               [
-                ['dark', t('Gelap','Dark')],
+                ['dark', t('Gelap', 'Dark')],
                 ['sepia', 'Sepia'],
-                ['light', t('Terang','Light')],
+                ['light', t('Terang', 'Light')],
               ] as [ReaderTheme, string][]
             ).map(([key, label]) => (
               <button
@@ -169,9 +338,17 @@ export function NovelChapterPage() {
         className={`mt-6 rounded-3xl border px-6 py-10 shadow-2xl transition-colors sm:px-12 sm:py-14 ${themeClass}`}
       >
         <header className="border-b border-current/15 pb-6">
-          <p className="text-xs font-bold tracking-widest uppercase opacity-75">
-            {novel.title} • Chapter {chapter.number}
-          </p>
+          <div className="flex flex-wrap items-center gap-2 text-xs font-bold tracking-widest uppercase opacity-75">
+            <span>
+              {novel.title} • Chapter {chapter.number}
+            </span>
+            {chapter.routeLabel && (
+              <span className="inline-flex items-center gap-1 rounded-full border border-current/25 px-2.5 py-0.5 text-[10px] tracking-normal normal-case">
+                <GitBranch className="h-3 w-3" />
+                {chapter.routeLabel}
+              </span>
+            )}
+          </div>
           <h1 className="font-display mt-2 text-2xl font-bold sm:text-3xl">
             {chapter.title}
           </h1>
@@ -180,6 +357,7 @@ export function NovelChapterPage() {
           )}
         </header>
 
+        {/* Main story content */}
         {chapter.contentHtml ? (
           <div
             style={{ fontSize: `${fontSize}px` }}
@@ -198,28 +376,115 @@ export function NovelChapterPage() {
             ))}
           </div>
         )}
+
+        {/* Branching Choice Block */}
+        {hasChoices && chapter.choices && (
+          <section className={`mt-10 rounded-2xl border p-5 sm:p-6 ${choiceBoxClass}`}>
+            <div className="flex items-center gap-2 text-xs font-bold tracking-wider uppercase opacity-80">
+              <GitBranch className="h-4 w-4" />
+              <span>
+                {chapter.choicePrompt ||
+                  t('Pilih Alur Cerita', 'Choose Your Path')}
+              </span>
+            </div>
+
+            <div className="mt-4 space-y-2.5">
+              {chapter.choices.map((choice) => {
+                const isSelected = selectedChoiceId === choice.id;
+                return (
+                  <button
+                    key={choice.id}
+                    type="button"
+                    onClick={() => handleSelectChoice(choice.id)}
+                    className={`flex w-full items-start gap-3 rounded-xl border px-4 py-3 text-left text-sm font-medium transition-all cursor-pointer ${
+                      isSelected ? choiceBtnActive : choiceBtnIdle
+                    }`}
+                  >
+                    <span className="mt-0.5 shrink-0">
+                      {isSelected ? (
+                        <CheckCircle2 className="h-4 w-4 text-amber-400" />
+                      ) : (
+                        <span className="block h-4 w-4 rounded-full border border-current/35" />
+                      )}
+                    </span>
+                    <span className="leading-relaxed">{choice.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {selectedChoice?.responseHtml && (
+              <div
+                style={{ fontSize: `${Math.max(15, fontSize - 1)}px` }}
+                className="novel-prose font-serif-reading mt-5 border-t border-current/15 pt-5 leading-[1.85]"
+                dangerouslySetInnerHTML={{
+                  __html: sanitizeRichHtml(selectedChoice.responseHtml),
+                }}
+              />
+            )}
+          </section>
+        )}
+
+        {/* Continuation text after choice (only shown once choice made, or immediately if no choices) */}
+        {selectedChoice && chapter.afterChoiceHtml && (
+          <div
+            style={{ fontSize: `${fontSize}px` }}
+            className="novel-prose font-serif-reading mt-10 border-t border-current/15 pt-8 leading-[1.9]"
+            dangerouslySetInnerHTML={{
+              __html: sanitizeRichHtml(chapter.afterChoiceHtml),
+            }}
+          />
+        )}
+
+        {/* Ending Banner */}
+        {isBranching && chapter.isEnding && (
+          <div className="mt-10 rounded-2xl border border-emerald-400/30 bg-emerald-500/10 p-5 text-center">
+            <Sparkles className="mx-auto h-5 w-5 text-emerald-400" />
+            <p className="font-display mt-2 text-base font-bold">
+              {chapter.endingTitle || t('Akhir Cabang Cerita', 'Branch Ending')}
+            </p>
+            <p className="mt-1 text-xs opacity-75">
+              {t(
+                'Kembali ke halaman novel untuk melihat Peta Rute atau menjelajahi pilihan lain.',
+                'Return to the novel page to explore the Route Map or try another path.'
+              )}
+            </p>
+          </div>
+        )}
       </article>
 
       {/* Bottom Navigation */}
       <nav className="mt-6 flex flex-wrap items-center justify-between gap-3">
-        {prevChapter ? (
+        {resolvedPrevEp ? (
           <Link
-            to={`/novel/${novel.slug}/chapter/${prevChapter.number}`}
+            to={`/novel/${novel.slug}/chapter/${getChapterKey(resolvedPrevEp)}`}
             className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-panel px-4 py-2.5 text-sm font-semibold text-slate-200 hover:border-amber-400/50 hover:text-amber-300"
           >
             <ChevronLeft className="h-4 w-4" />
-            Ch. {prevChapter.number}: {prevChapter.title}
+            Ch. {resolvedPrevEp.number}: {resolvedPrevEp.title}
           </Link>
         ) : (
           <span />
         )}
 
-        {nextChapter ? (
+        {hasChoices && !selectedChoice ? (
+          <span className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-panel px-4 py-2.5 text-xs font-medium text-slate-400">
+            {t(
+              'Pilih salah satu opsi di atas untuk melanjutkan',
+              'Choose an option above to continue'
+            )}
+          </span>
+        ) : resolvedNextEp ? (
           <Link
-            to={`/novel/${novel.slug}/chapter/${nextChapter.number}`}
+            to={`/novel/${novel.slug}/chapter/${getChapterKey(resolvedNextEp)}`}
             className="inline-flex items-center gap-2 rounded-xl bg-amber-400 px-4 py-2.5 text-sm font-bold text-slate-950 hover:bg-amber-300"
           >
-            Ch. {nextChapter.number}: {nextChapter.title}
+            <span>
+              Ch. {resolvedNextEp.number}: {resolvedNextEp.title}
+              {resolvedNextEp.routeLabel && isBranching
+                ? ` (${resolvedNextEp.routeLabel})`
+                : ''}
+            </span>
             <ChevronRight className="h-4 w-4" />
           </Link>
         ) : (
@@ -227,7 +492,9 @@ export function NovelChapterPage() {
             to={`/novel/${novel.slug}`}
             className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-panel px-4 py-2.5 text-sm font-semibold text-slate-200 hover:border-violet-400/50"
           >
-            {t('Kembali ke Daftar Chapter', 'Back to chapters')}
+            {isBranching
+              ? t('Lihat Peta Rute Novel', 'View Route Map')
+              : t('Kembali ke Daftar Chapter', 'Back to chapters')}
           </Link>
         )}
       </nav>

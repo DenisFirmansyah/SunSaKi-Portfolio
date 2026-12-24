@@ -9,6 +9,7 @@ import artworks2dJson from '../data/artworks2d.json';
 import gamesJson from '../data/games.json';
 import novelsJson from '../data/novels.json';
 import type { PortfolioDataset, VisibilitySettings } from '../types/portfolio';
+import { IS_STUDIO_ENABLED } from '../utils/studioAccess';
 
 const DRAFT_STORAGE_KEY = 'sunsaki_portfolio_draft_v1';
 
@@ -38,6 +39,9 @@ interface PortfolioDataContextValue {
 const PortfolioDataContext = createContext<PortfolioDataContextValue | null>(null);
 
 function loadInitialDataset(): { data: PortfolioDataset; hasDraft: boolean } {
+  if (!IS_STUDIO_ENABLED) {
+    return { data: DEFAULT_DATASET, hasDraft: false };
+  }
   try {
     const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
     if (!raw) return { data: DEFAULT_DATASET, hasDraft: false };

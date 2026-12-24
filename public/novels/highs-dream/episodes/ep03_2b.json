@@ -1,0 +1,16 @@
+{
+  "id": "ep03_2b",
+  "number": 3,
+  "title": "Dampak Nilai Di Bawah 70%",
+  "routeLabel": "Cabang 2.0b (<70%)",
+  "characterCodes": [
+    "x"
+  ],
+  "content": [
+    "Ini adalah episode lanjutan untuk jalur 2.0b (nilai kalkulus Menka kurang dari 70%).",
+    "Anda dapat melanjutkan dan menyunting naskah episode ini secara langsung melalui tab Editor Novel (Word Mode) di Studio lokal."
+  ],
+  "contentHtml": "<p>Ini adalah episode lanjutan untuk <strong>jalur 2.0b</strong> (nilai kalkulus Menka kurang dari 70%).</p><p>Anda dapat melanjutkan dan menyunting naskah episode ini secara langsung melalui tab <em>Editor Novel (Word Mode)</em> di Studio lokal.</p>",
+  "isEnding": true,
+  "endingTitle": "Akhir Cabang Sementara — 2.0b"
+}

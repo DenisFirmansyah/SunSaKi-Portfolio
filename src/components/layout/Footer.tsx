@@ -12,6 +12,7 @@ import {
   buildMailtoUrl,
   buildWhatsAppUrl,
 } from '../../utils/assetUrl';
+import { IS_STUDIO_ENABLED } from '../../utils/studioAccess';
 
 export function Footer() {
   const { t } = usePreferences();
@@ -103,13 +104,15 @@ export function Footer() {
           <p>
             © {new Date().getFullYear()} {penName} ({fullName}).
           </p>
-          <Link
-            to="/editor"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] px-3 py-1.5 text-xs font-medium text-slate-400 transition-colors hover:border-white/25 hover:text-white"
-          >
-            <SlidersHorizontal className="h-3.5 w-3.5" />
-            {t('Studio Data Owner', 'Owner studio')}
-          </Link>
+          {IS_STUDIO_ENABLED && (
+            <Link
+              to="/editor"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] px-3 py-1.5 text-xs font-medium text-slate-400 transition-colors hover:border-white/25 hover:text-white"
+            >
+              <SlidersHorizontal className="h-3.5 w-3.5" />
+              {t('Studio Data Owner', 'Owner studio')}
+            </Link>
+          )}
         </div>
       </div>
     </footer>
